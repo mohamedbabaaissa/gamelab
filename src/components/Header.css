@@ -1,0 +1,417 @@
+/* ============================================
+   Header  —  src/components/Header.css
+   ============================================ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: var(--nav-height);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-base);
+}
+
+/* The frosted background lives on a pseudo-element: a backdrop-filter directly on
+   .header would turn it into the containing block for the position:fixed mobile menu
+   and backdrop, squashing them into the 70px header bar. */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
+}
+
+.header--scrolled {
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+/* ── Inner layout ───────────────────────────── */
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* ── Logo ───────────────────────────────────── */
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.header__logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: var(--weight-bold);
+  border-radius: 9px;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.header__logo:hover .header__logo-mark {
+  background-color: var(--color-green-dark);
+}
+
+.header__logo-text {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  letter-spacing: -0.5px;
+}
+
+.header__logo-image { display: block; max-width: 132px; max-height: 42px; object-fit: contain; }
+
+.header__logo-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* ── Desktop nav ────────────────────────────── */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  /* Center the nav links between logo and actions */
+  justify-content: center;
+}
+
+.header__nav-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+}
+
+.header__nav-link-text {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+  white-space: nowrap;
+}
+
+/* Underbar is replaced by a soft pill (GameLab design) */
+.header__nav-link-bar { display: none; }
+
+.header__nav-link {
+  border-radius: var(--radius-full);
+  padding: var(--space-3) var(--space-4);
+  transition: background-color var(--transition-fast);
+}
+
+.header__nav-link:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.header__nav-link:hover .header__nav-link-text {
+  color: var(--color-text);
+}
+
+/* Active state */
+.header__nav-link--active {
+  background-color: var(--color-bg-subtle);
+}
+
+.header__nav-link--active .header__nav-link-text {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Action icons ───────────────────────────── */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.header__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.header__icon-btn:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-muted);
+}
+
+/* Cart has a filled look on hover */
+.header__icon-btn--cart:hover {
+  color: var(--color-accent);
+  background-color: var(--color-green-xlight);
+}
+
+/* Account gets a filled circle feel on hover */
+.header__icon-btn--account:hover {
+  color: var(--color-accent);
+  background-color: var(--color-green-xlight);
+}
+
+/* Badge */
+.header__badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  background-color: var(--color-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 1.5px solid #fff;
+}
+
+.header__badge--zero {
+  background-color: var(--color-text-faint);
+}
+
+/* ── Hamburger ──────────────────────────────── */
+.header__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 10px 9px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.header__hamburger:hover {
+  background-color: var(--color-bg-muted);
+}
+
+.header__hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition-base), opacity var(--transition-base), width var(--transition-base);
+  transform-origin: center;
+}
+
+.header__hamburger--open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.header__hamburger--open span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.header__hamburger--open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile backdrop ────────────────────────── */
+.header__mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 99;
+  animation: fadeIn var(--transition-base) ease;
+}
+
+/* ── Mobile slide-in menu ───────────────────── */
+.header__mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 88vw);
+  background: var(--color-bg);
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  /* Hidden state */
+  transform: translateX(100%);
+  visibility: hidden; /* keeps closed-menu links out of the tab order */
+  transition: transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 350ms;
+  overflow-y: auto;
+}
+
+.header__mobile-menu--open {
+  transform: translateX(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.header__mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.header__mobile-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.header__mobile-close:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-muted);
+}
+
+/* Mobile nav links */
+.header__mobile-links {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-3);
+  gap: var(--space-1);
+}
+
+.header__mobile-link {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.header__mobile-link:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-muted);
+}
+
+.header__mobile-link--active {
+  color: var(--color-accent);
+  background-color: var(--color-green-xlight);
+  font-weight: var(--weight-semibold);
+}
+
+.header__mobile-divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 0 var(--space-6);
+}
+
+/* Mobile quick-action links */
+.header__mobile-actions {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-3);
+  gap: var(--space-1);
+}
+
+.header__mobile-action-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.header__mobile-action-link:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-muted);
+}
+
+.header__mobile-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--space-1);
+  background-color: var(--color-ink);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  border-radius: var(--radius-full);
+  margin-left: auto;
+}
+
+/* ── Responsive breakpoints ─────────────────── */
+
+/* Hide center nav and show hamburger at tablet width */
+@media (max-width: 960px) {
+  .header__nav {
+    display: none;
+  }
+
+  .header__hamburger {
+    display: flex;
+  }
+
+  /* Hide wishlist + account text icons at smaller sizes, keep search & cart */
+  .header__icon-btn--account {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* On mobile only keep search, cart, hamburger */
+  .header__icon-btn:not(.header__icon-btn--cart) {
+    display: none;
+  }
+
+  /* SearchBar trigger stays visible */
+  .searchbar__trigger {
+    display: flex;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

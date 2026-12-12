@@ -1,0 +1,2 @@
+import {api} from './http';
+export const listByProduct=id=>api.getAll(`/reviews?productId=${encodeURIComponent(id)}`);export const listTop=(limit=4)=>api.get(`/reviews?limit=${limit}`);export const listAll=()=>api.getAll('/reviews/all');export const create=data=>api.post('/reviews',data);export const approve=id=>api.patch(`/reviews/${encodeURIComponent(id)}/approve`,{});export const remove=id=>api.delete(`/reviews/${encodeURIComponent(id)}`);

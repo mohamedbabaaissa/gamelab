@@ -1,0 +1,175 @@
+/* ============================================
+   SearchBar  —  src/components/SearchBar.css
+   ============================================ */
+
+/* ── Trigger (overlay mode icon button) ────── */
+.searchbar__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.searchbar__trigger:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-muted);
+}
+
+/* ── Backdrop ───────────────────────────────── */
+.searchbar__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(2px);
+  z-index: 200;
+  animation: fadeIn var(--transition-base) ease;
+}
+
+/* ── Overlay bar ────────────────────────────── */
+.searchbar__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 201;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  animation: slideDown var(--transition-base) ease;
+}
+
+/* ── Shared form layout ─────────────────────── */
+.searchbar__form,
+.searchbar__inline {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 0;
+  background: var(--color-bg-subtle);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-3);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.searchbar__form:focus-within,
+.searchbar__inline:focus-within {
+  border-color: var(--color-green-primary);
+  box-shadow: 0 0 0 3px var(--color-green-glow);
+  background: var(--color-bg);
+}
+
+.searchbar__icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-faint);
+  flex-shrink: 0;
+  margin-right: var(--space-2);
+  pointer-events: none;
+}
+
+.searchbar__input {
+  flex: 1;
+  height: 48px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  caret-color: var(--color-green-primary);
+}
+
+.searchbar__input::placeholder {
+  color: var(--color-text-faint);
+}
+
+/* Remove native search clear button */
+.searchbar__input::-webkit-search-cancel-button { display: none; }
+.searchbar__input::-webkit-search-decoration { display: none; }
+
+.searchbar__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--color-text-faint);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.searchbar__clear:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-muted);
+}
+
+/* Submit button (overlay only) */
+.searchbar__submit {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 var(--space-5);
+  margin-left: var(--space-2);
+  background: var(--color-green-primary);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.searchbar__submit:hover {
+  background-color: var(--color-green-dark);
+}
+
+/* Close button (overlay only) */
+.searchbar__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.searchbar__close:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-muted);
+}
+
+/* Inline mode sizing */
+.searchbar__inline .searchbar__input {
+  height: 42px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Responsive: full-width padding on small screens */
+@media (max-width: 600px) {
+  .searchbar__overlay {
+    padding: var(--space-3) var(--space-4);
+  }
+  .searchbar__submit {
+    display: none;
+  }
+}

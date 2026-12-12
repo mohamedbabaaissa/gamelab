@@ -1,0 +1,2 @@
+import {api} from './http';
+const row=u=>({...u,joined:u.createdAt?.slice(0,10),status:u.status==='active'?'Active':'Disabled'});export const list=async()=>(await api.getAll('/customers')).map(row);export const setStatus=async(id,status)=>row(await api.patch(`/customers/${encodeURIComponent(id)}/status`,{status:status==='Active'?'active':'disabled'}));export const remove=id=>api.delete(`/customers/${encodeURIComponent(id)}`);

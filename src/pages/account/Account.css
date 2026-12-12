@@ -1,0 +1,61 @@
+/* ============================================
+   Account page (signed-in customers)
+   ============================================ */
+.account { background: var(--color-bg-subtle); min-height: calc(100vh - var(--nav-height)); padding: var(--space-10) 0 var(--space-16); }
+.account__inner { display: grid; gap: var(--space-6); }
+.account__head {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);
+}
+.account__role {
+  display: inline-block; margin-bottom: var(--space-2); padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent); background: #fff; border: 1px solid var(--color-green-light); border-radius: var(--radius-full);
+}
+.account__title { font-family: var(--font-display); font-size: var(--text-3xl); margin: 0 0 var(--space-1); }
+.account__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.account__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+.account__card {
+  padding: var(--space-6); background: var(--color-bg);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs);
+}
+.account__h2 { font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 var(--space-4); }
+.account__muted { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.account__error {
+  margin: 0; padding: var(--space-3) var(--space-4); font-size: var(--text-sm);
+  color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md);
+}
+.account__orders { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.account__order { display: grid; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.account__order-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.account__order-items { margin: 0; font-size: var(--text-sm); color: var(--color-text); overflow-wrap: anywhere; }
+.account__status { padding: 2px var(--space-3); font-size: var(--text-xs); font-weight: var(--weight-semibold); border-radius: var(--radius-full); color: var(--color-text-muted); background: var(--color-bg-muted); }
+.account__status--processing { color: #0369a1; background: #e0f2fe; }
+.account__status--shipped { color: #15803d; background: #dcfce7; }
+.account__status--cancelled { color: #b91c1c; background: #fee2e2; }
+@media (max-width: 800px) {
+  .account__grid { grid-template-columns: minmax(0, 1fr); }
+  .account { padding-top: var(--space-6); }
+}
+
+
+/* ============================================
+   GameLab canvas match — account
+   ============================================ */
+.account { background: var(--color-bg); padding: var(--space-16) 0 var(--space-20); }
+.account__inner { gap: var(--space-10); }
+.account__title { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.045em; }
+.account__role {
+  background: var(--color-accent-soft); border: 0; color: var(--color-accent-dark);
+  letter-spacing: 0.14em;
+}
+.account__card {
+  background: var(--color-bg-subtle); border: 0; box-shadow: none;
+  border-radius: var(--radius-2xl); padding: var(--space-8);
+}
+.account__h2 { font-size: var(--text-2xl); letter-spacing: -0.03em; }
+.account__order { background: #fff; border: 0; border-radius: var(--radius-lg); padding: var(--space-5); }
+.account__status { background: #fff; color: var(--color-text); border: 1px solid var(--color-border-strong); }
+.account__status--processing { background: var(--color-accent-soft); color: var(--color-accent-dark); border-color: transparent; }
+.account__status--shipped { background: var(--color-accent-soft); color: var(--color-accent-dark); border-color: transparent; }
+.account__status--delivered { background: #e4f0ea; color: #1f6b4f; border-color: transparent; }
+.account__status--cancelled { background: #fbe6ee; color: #a3204f; border-color: transparent; }

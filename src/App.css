@@ -1,0 +1,16 @@
+/* App shell — layout wrapper so footer sticks to bottom */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Safety net: never allow sideways page scroll */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}

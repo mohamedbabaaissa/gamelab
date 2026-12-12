@@ -1,0 +1,2 @@
+import {api} from './http';
+export const list=async()=>(await api.getAll('/employees')).map(u=>({...u,joined:u.createdAt?.slice(0,10)}));export const create=data=>api.post('/employees',data);export const update=(id,data)=>api.patch(`/employees/${encodeURIComponent(id)}`,data);export const setStatus=(id,status)=>api.patch(`/employees/${encodeURIComponent(id)}/status`,{status});export const remove=id=>api.delete(`/employees/${encodeURIComponent(id)}`);

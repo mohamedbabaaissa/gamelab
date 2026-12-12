@@ -1,0 +1,242 @@
+/* ============================================
+   Shop Page  —  src/pages/shop/Shop.css
+   ============================================ */
+
+/* ── Page header (breadcrumb, big title, category chips) ── */
+.shop-page__hero {
+  background: transparent;
+  border-bottom: 0;
+  padding: var(--space-16) 0 0;
+}
+
+.shop-page__crumbs { font-size: var(--text-sm); color: var(--color-text-muted); }
+.shop-page__crumbs a:hover { color: var(--color-text); }
+
+.shop-page__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  color: var(--color-text);
+  letter-spacing: -0.045em;
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.shop-page__subtitle {
+  max-width: 520px;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.shop-page__chips { margin-top: var(--space-10); display: flex; flex-wrap: wrap; gap: 10px; }
+
+.shop-page__chip {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.shop-page__chip:hover { border-color: var(--color-ink); }
+.shop-page__chip--on { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+
+/* ── Main layout ────────────────────────────── */
+.shop-page__layout {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-20);
+}
+
+/* ── Content column ─────────────────────────── */
+.shop-page__content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Toolbar ────────────────────────────────── */
+.shop-page__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+/* Mobile filter button (hidden on desktop) */
+.shop-page__filter-btn {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+.shop-page__filter-btn:hover {
+  border-color: var(--color-green-primary);
+  background: var(--color-green-xlight);
+}
+
+.shop-page__filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--color-green-primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  border-radius: var(--radius-full);
+}
+
+/* Search */
+.shop-page__search {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+}
+
+.shop-page__search-icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-faint);
+  pointer-events: none;
+  display: flex;
+}
+
+.shop-page__search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-4) 0 var(--space-9);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.shop-page__search-input:focus {
+  border-color: var(--color-green-primary);
+  box-shadow: 0 0 0 3px var(--color-green-glow);
+}
+.shop-page__search-input::placeholder { color: var(--color-text-faint); }
+.shop-page__search-input::-webkit-search-cancel-button { display: none; }
+
+/* Count */
+.shop-page__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Sort */
+.shop-page__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.shop-page__sort-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.shop-page__sort-select {
+  height: 40px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+.shop-page__sort-select:focus { border-color: var(--color-green-primary); }
+
+/* ── Active filter pills ────────────────────── */
+.shop-page__active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.shop-page__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 30px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  font-family: var(--font-body);
+  color: var(--color-accent);
+  background: var(--color-green-xlight);
+  border: 1px solid var(--color-green-light);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+.shop-page__pill:hover {
+  background: var(--color-green-light);
+  border-color: var(--color-green-dark);
+}
+
+.shop-page__pill--clear {
+  color: var(--color-text-muted);
+  background: var(--color-bg-muted);
+  border-color: var(--color-border);
+}
+.shop-page__pill--clear:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 860px) {
+  .shop-page__filter-btn { display: inline-flex; }
+
+  .shop-page__layout { gap: 0; }
+}
+
+@media (max-width: 600px) {
+  .shop-page__title  { font-size: var(--text-3xl); }
+  .shop-page__toolbar { gap: var(--space-2); }
+  .shop-page__sort-label { display: none; }
+  .shop-page__count { display: none; }
+}
+
+/* GameLab canvas match — pill search */
+.shop-page__search-input { height: 48px; border-radius: var(--radius-full); border-width: 1px; border-color: var(--color-border-strong); padding-left: 2.75rem; font-size: var(--text-base); }
+.shop-page__search-icon { left: var(--space-4); }
+.shop-page__search-input:focus { border-color: var(--color-ink); }

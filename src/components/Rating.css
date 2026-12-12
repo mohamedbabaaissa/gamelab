@@ -1,0 +1,72 @@
+/* ============================================
+   Rating  —  src/components/Rating.css
+   ============================================ */
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ── Stars row ──────────────────────────────── */
+.rating__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: #f59e0b; /* amber — star color */
+  flex-shrink: 0;
+}
+
+.rating__star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.rating__star--empty {
+  color: var(--color-border-strong);
+}
+
+/* Interactive hover states */
+.rating--interactive .rating__star {
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.rating--interactive .rating__star:hover {
+  transform: scale(1.2);
+  color: #f59e0b;
+}
+
+.rating--interactive .rating__star:focus-visible {
+  outline: 2px solid var(--color-green-primary);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* ── Sizes ──────────────────────────────────── */
+.rating--sm .rating__star svg  { width: 13px; height: 13px; }
+.rating--md .rating__star svg  { width: 16px; height: 16px; }
+.rating--lg .rating__star svg  { width: 20px; height: 20px; }
+
+/* ── Numeric value ──────────────────────────── */
+.rating__value {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.rating--sm .rating__value { font-size: var(--text-xs); }
+.rating--md .rating__value { font-size: var(--text-sm); }
+.rating--lg .rating__value { font-size: var(--text-base); }
+
+/* ── Count ──────────────────────────────────── */
+.rating__count {
+  color: var(--color-text-faint);
+  line-height: 1;
+}
+
+.rating--sm .rating__count { font-size: var(--text-xs); }
+.rating--md .rating__count { font-size: var(--text-sm); }
+.rating--lg .rating__count { font-size: var(--text-base); }
