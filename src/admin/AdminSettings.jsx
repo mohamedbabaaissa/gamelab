@@ -38,7 +38,7 @@ function SettingsBody({ initial, products }) {
   const canManage = can('settings.manage');
   const [store, setStore] = useState(initial.store);
   const [profile, setProfile] = useState({ name: user.name, email: user.email });
-  const [notify, setNotify] = useState(initial.notify);
+  const [notify, setNotify] = useState({ orders: false, lowStock: false, reviews: false, news: false, ...(initial.notify ?? {}) });
   const [social, setSocial] = useState({ instagram: '', youtube: '', x: '', discord: '', tiktok: '', facebook: '', ...(initial.social ?? {}) });
   const [storefront, setStorefront] = useState({ ...initial.storefront, dealProductIds: (initial.storefront?.dealProductIds ?? []).map(String) });
   const [dealDiscounts, setDealDiscounts] = useState(() => Object.fromEntries(products.map((product) => [String(product.id), String(product.discount || 15)])));
