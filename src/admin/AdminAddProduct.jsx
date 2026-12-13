@@ -111,6 +111,15 @@ function ProductForm({ categories, editing }) {
     setSaving(true);
     setActionError('');
     try {
+      const urls = [];
+      for (const src of images) {
+        if (!src.startsWith('blob:')) { urls.push(src); continue; }
+        let blob;
+        try { blob = await (await fetch(src)).blob(); } catch { throw new Error('One of the images is no longer available in this browser. Remove it and add it again.'); }
+        urls.push(await productService.uploadImage(blob));
+      }
+      product.image = urls[0] || '';
+      product.images = urls;
       if (editing) await productService.update(editing.id, product);
       else await productService.create(product);
       setSaved(true);
@@ -201,7 +210,7 @@ function ProductForm({ categories, editing }) {
             <button type="button" className="adm-drop" onClick={() => fileRef.current?.click()}>
               <IconUpload />
               <strong>Click to add images</strong>
-              <span>PNG or JPG — previews only, nothing is uploaded</span>
+              <span>PNG, JPG or WebP, up to 10 MB each — uploaded when you save</span>
             </button>
             {images.length > 0 && (
               <ul className="adm-previews">
