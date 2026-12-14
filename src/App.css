@@ -14,3 +14,7 @@ html, body {
   max-width: 100%;
   overflow-x: clip;
 }
+
+/* Right-to-left: flip directional glyphs and keep numbers/prices readable */
+[dir='rtl'] .rtl-flip, [dir='rtl'] .home-title__link span[aria-hidden='true'], [dir='rtl'] .home-hero__secondary span[aria-hidden='true'] { display: inline-block; transform: scaleX(-1); }
+[dir='rtl'] .price, [dir='rtl'] [class*='price'] { unicode-bidi: plaintext; }

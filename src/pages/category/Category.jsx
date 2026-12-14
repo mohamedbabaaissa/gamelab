@@ -4,11 +4,12 @@ import * as productService from '../../services/productService';
 import * as categoryService from '../../services/categoryService';
 import useAsync from '../../hooks/useAsync';
 import { PageLoading, ErrorState } from '../../components/DataState';
-import { SORT_OPTIONS } from '../../hooks/useProductFilter';
+import { SORT_OPTIONS, PRICE_RANGES, priceRangeLabel } from '../../hooks/useProductFilter';
 import useProductFilter from '../../hooks/useProductFilter';
 import FilterSidebar from '../../components/FilterSidebar';
 import ProductGrid from '../../components/ProductGrid';
 import Rating from '../../components/Rating';
+import { useI18n } from '../../i18n/I18nContext';
 import './Category.css';
 
 /* ── Icons ──────────────────────────────────── */
@@ -44,6 +45,8 @@ const HomeIcon = () => (
    Single component handles ALL /category/:slug routes.
 ───────────────────────────────────────────── */
 function CategoryContent({ slug, category, products }) {
+  const { t, tCat } = useI18n();
+  const catName = tCat(category.slug, category.name);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   /* Scroll to top on category change */
@@ -73,11 +76,11 @@ function CategoryContent({ slug, category, products }) {
     <main className="cat-page">
 
       {/* ── Banner ──────────────────────────── */}
-      <section className="cat-page__banner" aria-label={`${category.name} banner`}>
+      <section className="cat-page__banner" aria-label={t('catpage.bannerAria', { name: catName })}>
         {category.image && (
           <img
             src={category.image.replace('w=600', 'w=1400')}
-            alt={category.name}
+            alt={catName}
             className="cat-page__banner-img"
             loading="eager"
           />
@@ -86,27 +89,27 @@ function CategoryContent({ slug, category, products }) {
 
         <div className="container cat-page__banner-content">
           {/* Breadcrumb */}
-          <nav className="cat-page__breadcrumb" aria-label="Breadcrumb">
+          <nav className="cat-page__breadcrumb" aria-label={t('catpage.breadcrumb')}>
             <Link to="/" className="cat-page__bc-link">
-              <HomeIcon /> Home
+              <HomeIcon /> {t('catpage.home')}
             </Link>
             <span className="cat-page__bc-sep" aria-hidden="true">/</span>
-            <Link to="/shop" className="cat-page__bc-link">Shop</Link>
+            <Link to="/shop" className="cat-page__bc-link">{t('catpage.shop')}</Link>
             <span className="cat-page__bc-sep" aria-hidden="true">/</span>
-            <span className="cat-page__bc-current" aria-current="page">{category.name}</span>
+            <span className="cat-page__bc-current" aria-current="page">{catName}</span>
           </nav>
 
-          <h1 className="cat-page__banner-title">{category.name}</h1>
+          <h1 className="cat-page__banner-title">{catName}</h1>
           <p className="cat-page__banner-desc">{category.description}</p>
 
           {/* Meta chips */}
           <div className="cat-page__banner-meta">
             <span className="cat-page__meta-chip">
-              {categoryProducts.length} products
+              {t('catpage.products', { count: categoryProducts.length })}
             </span>
             {avgRating && (
               <span className="cat-page__meta-chip">
-                <Rating value={Number(avgRating)} size="sm" /> {avgRating}★ avg
+                <Rating value={Number(avgRating)} size="sm" /> {t('catpage.avg', { rating: avgRating })}
               </span>
             )}
             {topBrands.length > 0 && (
@@ -143,7 +146,7 @@ function CategoryContent({ slug, category, products }) {
               aria-expanded={mobileFiltersOpen}
             >
               <FilterIcon />
-              Filters
+              {t('catpage.filters')}
               {activeFilterCount > 0 && (
                 <span className="cat-page__filter-badge">{activeFilterCount}</span>
               )}
@@ -155,29 +158,29 @@ function CategoryContent({ slug, category, products }) {
               <input
                 type="search"
                 className="cat-page__search-input"
-                placeholder={`Search ${category.name.toLowerCase()}…`}
+                placeholder={t('catpage.searchPlaceholder', { name: catName.toLowerCase() })}
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                aria-label={`Search ${category.name}`}
+                aria-label={t('catpage.searchAria', { name: catName })}
               />
             </div>
 
             {/* Count */}
             <span className="cat-page__count">
-              {filtered.length} {filtered.length === 1 ? 'product' : 'products'}
+              {t('catpage.products', { count: filtered.length })}
             </span>
 
             {/* Sort */}
             <div className="cat-page__sort">
-              <label htmlFor="cat-sort" className="cat-page__sort-label">Sort:</label>
+              <label htmlFor="cat-sort" className="cat-page__sort-label">{t('catpage.sort')}</label>
               <select
                 id="cat-sort"
                 className="cat-page__sort-select"
                 value={sort}
                 onChange={e => setSort(e.target.value)}
               >
-                {SORT_OPTIONS.map(({ value, label }) => (
-                  <option key={value} value={value}>{label}</option>
+                {SORT_OPTIONS.map(({ value, labelKey }) => (
+                  <option key={value} value={value}>{t(labelKey)}</option>
                 ))}
               </select>
             </div>
@@ -202,7 +205,7 @@ function CategoryContent({ slug, category, products }) {
                   className="cat-page__pill"
                   onClick={() => filter.setPriceRange('all')}
                 >
-                  {filter.priceRange} <span aria-hidden="true">×</span>
+                  {priceRangeLabel(PRICE_RANGES.find(r => r.value === filter.priceRange) ?? PRICE_RANGES[0], t)} <span aria-hidden="true">×</span>
                 </button>
               )}
               {filter.inStockOnly && (
@@ -211,7 +214,7 @@ function CategoryContent({ slug, category, products }) {
                   className="cat-page__pill"
                   onClick={() => filter.setInStockOnly(false)}
                 >
-                  In Stock <span aria-hidden="true">×</span>
+                  {t('filter.inStock')} <span aria-hidden="true">×</span>
                 </button>
               )}
               {filter.onSaleOnly && (
@@ -220,7 +223,7 @@ function CategoryContent({ slug, category, products }) {
                   className="cat-page__pill"
                   onClick={() => filter.setOnSaleOnly(false)}
                 >
-                  On Sale <span aria-hidden="true">×</span>
+                  {t('filter.onSale')} <span aria-hidden="true">×</span>
                 </button>
               )}
               <button
@@ -228,7 +231,7 @@ function CategoryContent({ slug, category, products }) {
                 className="cat-page__pill cat-page__pill--clear"
                 onClick={filter.clearAll}
               >
-                Clear all
+                {t('filter.clearAll')}
               </button>
             </div>
           )}
@@ -237,14 +240,14 @@ function CategoryContent({ slug, category, products }) {
           <ProductGrid
             products={filtered}
             columns={3}
-            emptyMessage={`No ${category.name.toLowerCase()} match your filters. Try adjusting them.`}
+            emptyMessage={t('catpage.empty', { name: catName.toLowerCase() })}
           />
 
           {/* Empty category (no products at all) */}
           {categoryProducts.length === 0 && (
             <div className="cat-page__empty-cat">
-              <p>More {category.name} products coming soon.</p>
-              <Link to="/shop" className="cat-page__back-link">← Back to all products</Link>
+              <p>{t('catpage.soon', { name: catName })}</p>
+              <Link to="/shop" className="cat-page__back-link">{t('catpage.back')}</Link>
             </div>
           )}
         </div>
@@ -255,13 +258,14 @@ function CategoryContent({ slug, category, products }) {
 
 /* Loads category + products through the services, then renders the page */
 function Category() {
+  const { t } = useI18n();
   const { slug } = useParams();
   const { data, loading, error, reload } = useAsync(async () => {
     const [products, categories] = await Promise.all([productService.list(), categoryService.list()]);
     return { products, category: categories.find((c) => c.slug === slug) ?? null };
   }, [slug]);
 
-  if (loading) return <PageLoading label="Loading category…" />;
+  if (loading) return <PageLoading label={t('catpage.loading')} />;
   if (error) return <main className="cat-page"><ErrorState error={error} onRetry={reload} /></main>;
   if (!data.category) return <Navigate to="/404" replace />;
   return <CategoryContent key={slug} slug={slug} category={data.category} products={data.products} />;

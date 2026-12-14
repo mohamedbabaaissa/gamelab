@@ -17,7 +17,7 @@
 .support__search {
   margin: var(--space-10) auto 0;
   max-width: 600px;
-  text-align: left;
+  text-align: start;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -26,7 +26,7 @@
 .support__search-label {
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  padding-left: var(--space-5);
+  padding-inline-start: var(--space-5);
 }
 
 .support__search-input {
@@ -69,10 +69,10 @@
   border: 2px solid var(--color-ink);
   margin-bottom: var(--space-3);
 }
-.support__topic-icon--a { background: #eceaff; }
-.support__topic-icon--b { background: #e4f0ea; }
-.support__topic-icon--c { background: #fbebe1; }
-.support__topic-icon--d { background: #e3edfb; }
+.support__topic-icon--a { background: var(--color-accent-soft); }
+.support__topic-icon--b { background: var(--st-green-bg); }
+.support__topic-icon--c { background: var(--st-warn-bg); }
+.support__topic-icon--d { background: var(--st-info-bg); }
 
 .support__topic-title {
   font-family: var(--font-display);
@@ -106,7 +106,7 @@
   font-size: 1.1875rem;
   font-weight: var(--weight-semibold);
   letter-spacing: -0.01em;
-  text-align: left;
+  text-align: start;
   color: var(--color-text);
 }
 
@@ -124,7 +124,7 @@
 }
 
 .support__faq-a {
-  padding: 0 var(--space-14, 3.5rem) var(--space-7, 1.75rem) 0;
+  padding-block: 0 var(--space-7, 1.75rem); padding-inline: 0 var(--space-14, 3.5rem);
   padding-bottom: var(--space-7, 1.75rem);
   font-size: var(--text-base);
   line-height: 1.65;
@@ -138,7 +138,7 @@
   align-items: center;
   justify-content: space-between;
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
   border-radius: var(--radius-2xl);
   padding: var(--space-16);
 }
@@ -156,12 +156,12 @@
   font-size: clamp(2.25rem, 4vw, 3.25rem);
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--color-on-ink);
 }
 
-.support__contact-text { margin-top: var(--space-4); max-width: 420px; font-size: var(--text-lg); line-height: 1.55; color: #c9c9d2; }
+.support__contact-text { margin-top: var(--space-4); max-width: 420px; font-size: var(--text-lg); line-height: 1.55; color: var(--color-on-ink); opacity: .78; }
 
-.support__contact-btn.btn--primary { background: #fff; border-color: #fff; color: var(--color-ink); }
+.support__contact-btn.btn--primary { background: var(--color-on-ink); border-color: var(--color-on-ink); color: var(--color-bg); }
 .support__contact-btn.btn--primary:hover:not(:disabled) { background: var(--color-accent-soft); border-color: var(--color-accent-soft); box-shadow: none; }
 
 @media (max-width: 960px) {

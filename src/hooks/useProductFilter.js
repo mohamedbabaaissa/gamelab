@@ -6,30 +6,44 @@
  * and all the state handlers needed to wire up a FilterSidebar.
  */
 import { useState, useMemo } from 'react';
+import { formatPrice } from '../utils/currency';
 
+/* Labels are i18n keys: translate with t(labelKey) (or priceRangeLabel for prices). */
 export const SORT_OPTIONS = [
-  { value: 'popular',    label: 'Popularity' },
-  { value: 'newest',     label: 'Newest' },
-  { value: 'price-asc',  label: 'Price: Low to High' },
-  { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'rating',     label: 'Top Rated' },
+  { value: 'popular',    labelKey: 'filter.sort.popular' },
+  { value: 'newest',     labelKey: 'filter.sort.newest' },
+  { value: 'price-asc',  labelKey: 'filter.sort.priceAsc' },
+  { value: 'price-desc', labelKey: 'filter.sort.priceDesc' },
+  { value: 'rating',     labelKey: 'filter.sort.rating' },
 ];
 
 export const PRICE_RANGES = [
-  { value: 'all',        label: 'All prices',            min: 0,      max: Infinity },
-  { value: 'under-7k',   label: 'Under 7,000 DZD',       min: 0,      max: 7000 },
-  { value: '7k-14k',     label: '7,000 – 14,000 DZD',    min: 7000,   max: 14000 },
-  { value: '14k-27k',    label: '14,000 – 27,000 DZD',   min: 14000,  max: 27000 },
-  { value: '27k-68k',    label: '27,000 – 68,000 DZD',   min: 27000,  max: 68000 },
-  { value: 'over-68k',   label: 'Over 68,000 DZD',       min: 68000,  max: Infinity },
+  { value: 'all',        min: 0,      max: Infinity },
+  { value: 'under-7k',   min: 0,      max: 7000 },
+  { value: '7k-14k',     min: 7000,   max: 14000 },
+  { value: '14k-27k',    min: 14000,  max: 27000 },
+  { value: '27k-68k',    min: 27000,  max: 68000 },
+  { value: 'over-68k',   min: 68000,  max: Infinity },
 ];
 
+/** Localised label for a PRICE_RANGES entry. */
+export function priceRangeLabel(range, t) {
+  if (range.min === 0 && range.max === Infinity) return t('filter.priceAll');
+  if (range.min === 0) return t('filter.priceUnder', { max: formatPrice(range.max) });
+  if (range.max === Infinity) return t('filter.priceOver', { min: formatPrice(range.min) });
+  return t('filter.priceBetween', { min: formatPrice(range.min), max: formatPrice(range.max) });
+}
+
 export const RATING_OPTIONS = [
-  { value: 0,   label: 'All ratings' },
-  { value: 4.5, label: '4.5★ & up' },
-  { value: 4,   label: '4.0★ & up' },
-  { value: 3,   label: '3.0★ & up' },
+  { value: 0 },
+  { value: 4.5 },
+  { value: 4 },
+  { value: 3 },
 ];
+
+/** Localised label for a RATING_OPTIONS entry. */
+export const ratingOptionLabel = (value, t) =>
+  value === 0 ? t('filter.ratingAll') : t('filter.ratingUp', { n: Number(value).toFixed(1) });
 
 function useProductFilter(sourceProducts = []) {
   const [search,        setSearch]       = useState('');

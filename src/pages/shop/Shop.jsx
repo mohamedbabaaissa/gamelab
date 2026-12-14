@@ -3,10 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import * as productService from '../../services/productService';
 import useAsync from '../../hooks/useAsync';
 import { PageLoading, ErrorState } from '../../components/DataState';
-import { SORT_OPTIONS, PRICE_RANGES } from '../../hooks/useProductFilter';
+import { SORT_OPTIONS, PRICE_RANGES, priceRangeLabel } from '../../hooks/useProductFilter';
 import useProductFilter from '../../hooks/useProductFilter';
 import FilterSidebar from '../../components/FilterSidebar';
 import ProductGrid from '../../components/ProductGrid';
+import { useI18n } from '../../i18n/I18nContext';
 import './Shop.css';
 
 /* ── Icons ──────────────────────────────────── */
@@ -29,6 +30,7 @@ const SearchIcon = () => (
 );
 
 function ShopContent({ products: PRODUCTS }) {
+  const { t, tCat } = useI18n();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const filter = useProductFilter(PRODUCTS);
@@ -62,20 +64,20 @@ function ShopContent({ products: PRODUCTS }) {
       {/* ── Page header ─────────────────────── */}
       <div className="shop-page__hero">
         <div className="container">
-          <nav className="shop-page__crumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> / <span>Shop</span>
+          <nav className="shop-page__crumbs" aria-label={t('shop.breadcrumb')}>
+            <Link to="/">{t('shop.home')}</Link> / <span>{t('shop.crumb')}</span>
           </nav>
-          <h1 className="shop-page__title">Shop all gear</h1>
+          <h1 className="shop-page__title">{t('shop.title')}</h1>
           <p className="shop-page__subtitle">
-            Precision accessories for every setup. Pick a category or browse everything.
+            {t('shop.subtitle')}
           </p>
-          <div className="shop-page__chips" role="group" aria-label="Categories">
+          <div className="shop-page__chips" role="group" aria-label={t('shop.categories')}>
             <button
               type="button"
               className={`shop-page__chip${filter.selectedCats.length === 0 ? ' shop-page__chip--on' : ''}`}
               onClick={() => filter.setSelectedCats([])}
             >
-              All
+              {t('shop.all')}
             </button>
             {filter.availableCategories.map((c) => (
               <button
@@ -84,7 +86,7 @@ function ShopContent({ products: PRODUCTS }) {
                 className={`shop-page__chip${filter.selectedCats.length === 1 && filter.selectedCats[0] === c.slug ? ' shop-page__chip--on' : ''}`}
                 onClick={() => filter.setSelectedCats([c.slug])}
               >
-                {c.label}
+                {tCat(c.slug, c.label)}
               </button>
             ))}
           </div>
@@ -117,7 +119,7 @@ function ShopContent({ products: PRODUCTS }) {
               aria-expanded={mobileFiltersOpen}
             >
               <FilterIcon />
-              Filters
+              {t('shop.filters')}
               {activeFilterCount > 0 && (
                 <span className="shop-page__filter-badge">{activeFilterCount}</span>
               )}
@@ -129,29 +131,29 @@ function ShopContent({ products: PRODUCTS }) {
               <input
                 type="search"
                 className="shop-page__search-input"
-                placeholder="Search products…"
+                placeholder={t('shop.searchPlaceholder')}
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                aria-label="Search products"
+                aria-label={t('shop.searchAria')}
               />
             </div>
 
             {/* Result count */}
             <span className="shop-page__count">
-              {filtered.length} {filtered.length === 1 ? 'result' : 'results'}
+              {t('shop.results', { count: filtered.length })}
             </span>
 
             {/* Sort */}
             <div className="shop-page__sort">
-              <label htmlFor="shop-sort" className="shop-page__sort-label">Sort:</label>
+              <label htmlFor="shop-sort" className="shop-page__sort-label">{t('shop.sort')}</label>
               <select
                 id="shop-sort"
                 className="shop-page__sort-select"
                 value={sort}
                 onChange={e => setSort(e.target.value)}
               >
-                {SORT_OPTIONS.map(({ value, label }) => (
-                  <option key={value} value={value}>{label}</option>
+                {SORT_OPTIONS.map(({ value, labelKey }) => (
+                  <option key={value} value={value}>{t(labelKey)}</option>
                 ))}
               </select>
             </div>
@@ -167,7 +169,7 @@ function ShopContent({ products: PRODUCTS }) {
                   className="shop-page__pill"
                   onClick={() => filter.toggleCat(slug)}
                 >
-                  {filter.availableCategories.find(c => c.slug === slug)?.label ?? slug}
+                  {tCat(slug, filter.availableCategories.find(c => c.slug === slug)?.label)}
                   <span aria-hidden="true">×</span>
                 </button>
               ))}
@@ -188,7 +190,7 @@ function ShopContent({ products: PRODUCTS }) {
                   className="shop-page__pill"
                   onClick={() => filter.setPriceRange('all')}
                 >
-                  {PRICE_RANGES.find(r => r.value === filter.priceRange)?.label ?? filter.priceRange}
+                  {priceRangeLabel(PRICE_RANGES.find(r => r.value === filter.priceRange) ?? PRICE_RANGES[0], t)}
                   <span aria-hidden="true">×</span>
                 </button>
               )}
@@ -198,7 +200,7 @@ function ShopContent({ products: PRODUCTS }) {
                   className="shop-page__pill"
                   onClick={() => filter.setMinRating(0)}
                 >
-                  {filter.minRating}★ &amp; up
+                  {t('filter.ratingUp', { n: Number(filter.minRating).toFixed(1) })}
                   <span aria-hidden="true">×</span>
                 </button>
               )}
@@ -208,7 +210,7 @@ function ShopContent({ products: PRODUCTS }) {
                   className="shop-page__pill"
                   onClick={() => filter.setInStockOnly(false)}
                 >
-                  In Stock
+                  {t('filter.inStock')}
                   <span aria-hidden="true">×</span>
                 </button>
               )}
@@ -218,7 +220,7 @@ function ShopContent({ products: PRODUCTS }) {
                   className="shop-page__pill"
                   onClick={() => filter.setOnSaleOnly(false)}
                 >
-                  On Sale
+                  {t('filter.onSale')}
                   <span aria-hidden="true">×</span>
                 </button>
               )}
@@ -227,7 +229,7 @@ function ShopContent({ products: PRODUCTS }) {
                 className="shop-page__pill shop-page__pill--clear"
                 onClick={filter.clearAll}
               >
-                Clear all
+                {t('filter.clearAll')}
               </button>
             </div>
           )}
@@ -236,7 +238,7 @@ function ShopContent({ products: PRODUCTS }) {
           <ProductGrid
             products={filtered}
             columns={3}
-            emptyMessage="No products match your filters. Try adjusting or clearing them."
+            emptyMessage={t('shop.empty')}
           />
         </div>
       </div>
@@ -246,8 +248,9 @@ function ShopContent({ products: PRODUCTS }) {
 
 /* Loads the catalogue through the service, then renders the page */
 function Shop() {
+  const { t } = useI18n();
   const { data, loading, error, reload } = useAsync(() => productService.list(), []);
-  if (loading) return <PageLoading label="Loading products…" />;
+  if (loading) return <PageLoading label={t('shop.loading')} />;
   if (error) return <main className="shop-page"><ErrorState error={error} onRetry={reload} /></main>;
   return <ShopContent products={data} />;
 }

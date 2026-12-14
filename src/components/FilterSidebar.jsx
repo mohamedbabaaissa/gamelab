@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Rating from './Rating';
-import { PRICE_RANGES, RATING_OPTIONS } from '../hooks/useProductFilter';
+import { PRICE_RANGES, RATING_OPTIONS, priceRangeLabel, ratingOptionLabel } from '../hooks/useProductFilter';
+import { useI18n } from '../i18n/I18nContext';
 import './FilterSidebar.css';
 
 /* ── Icons ──────────────────────────────────── */
@@ -85,6 +86,8 @@ function FilterSidebar({
   onMobileClose,
   showCategoryFilter = true,
 }) {
+  const { t, tCat } = useI18n();
+
   /* Lock body scroll when mobile drawer is open */
   useEffect(() => {
     if (mobileOpen) document.body.style.overflow = 'hidden';
@@ -113,7 +116,7 @@ function FilterSidebar({
       {/* Header */}
       <div className="fsb__header">
         <span className="fsb__title">
-          Filters
+          {t('filter.title')}
           {activeFilterCount > 0 && (
             <span className="fsb__active-badge">{activeFilterCount}</span>
           )}
@@ -121,14 +124,14 @@ function FilterSidebar({
         <div className="fsb__header-right">
           {activeFilterCount > 0 && (
             <button type="button" className="fsb__clear-btn" onClick={clearAll}>
-              Clear all
+              {t('filter.clearAll')}
             </button>
           )}
           <button
             type="button"
             className="fsb__close-btn"
             onClick={onMobileClose}
-            aria-label="Close filters"
+            aria-label={t('filter.close')}
           >
             <CloseIcon />
           </button>
@@ -139,11 +142,11 @@ function FilterSidebar({
 
         {/* Category */}
         {showCategoryFilter && availableCategories.length > 0 && (
-          <FilterGroup title="Category">
+          <FilterGroup title={t('filter.category')}>
             {availableCategories.map(({ slug, label }) => (
               <CheckRow
                 key={slug}
-                label={label}
+                label={tCat(slug, label)}
                 checked={selectedCats.includes(slug)}
                 onChange={() => toggleCat(slug)}
                 count={catCounts[slug]}
@@ -153,7 +156,7 @@ function FilterSidebar({
         )}
 
         {/* Brand */}
-        <FilterGroup title="Brand">
+        <FilterGroup title={t('filter.brand')}>
           {availableBrands.map(brand => (
             <CheckRow
               key={brand}
@@ -166,23 +169,23 @@ function FilterSidebar({
         </FilterGroup>
 
         {/* Price */}
-        <FilterGroup title="Price">
-          {PRICE_RANGES.map(({ value, label }) => (
-            <RadioRow key={value} value={value} current={priceRange} onChange={setPriceRange}>
-              <span className="fsb__radio-label">{label}</span>
+        <FilterGroup title={t('filter.price')}>
+          {PRICE_RANGES.map((range) => (
+            <RadioRow key={range.value} value={range.value} current={priceRange} onChange={setPriceRange}>
+              <span className="fsb__radio-label">{priceRangeLabel(range, t)}</span>
             </RadioRow>
           ))}
         </FilterGroup>
 
         {/* Rating */}
-        <FilterGroup title="Rating">
-          {RATING_OPTIONS.map(({ value, label }) => (
+        <FilterGroup title={t('filter.rating')}>
+          {RATING_OPTIONS.map(({ value }) => (
             <RadioRow key={value} value={value} current={minRating} onChange={setMinRating}>
               {value === 0
-                ? <span className="fsb__radio-label">{label}</span>
+                ? <span className="fsb__radio-label">{ratingOptionLabel(value, t)}</span>
                 : <span className="fsb__radio-rating">
                     <Rating value={value} size="sm" />
-                    <span className="fsb__radio-label">& up</span>
+                    <span className="fsb__radio-label">{t('filter.andUp')}</span>
                   </span>
               }
             </RadioRow>
@@ -190,14 +193,14 @@ function FilterSidebar({
         </FilterGroup>
 
         {/* Availability */}
-        <FilterGroup title="Availability">
+        <FilterGroup title={t('filter.availability')}>
           <CheckRow
-            label="In Stock Only"
+            label={t('filter.inStockOnly')}
             checked={inStockOnly}
             onChange={e => setInStockOnly(e.target.checked)}
           />
           <CheckRow
-            label="On Sale"
+            label={t('filter.onSale')}
             checked={onSaleOnly}
             onChange={e => setOnSaleOnly(e.target.checked)}
           />
@@ -208,7 +211,7 @@ function FilterSidebar({
       {/* Mobile apply */}
       <div className="fsb__mobile-footer">
         <button type="button" className="fsb__apply-btn" onClick={onMobileClose}>
-          Show results
+          {t('filter.showResults')}
         </button>
       </div>
     </div>
@@ -217,7 +220,7 @@ function FilterSidebar({
   return (
     <>
       {/* Desktop */}
-      <aside className="fsb fsb--desktop" aria-label="Product filters">
+      <aside className="fsb fsb--desktop" aria-label={t('filter.aria')}>
         {body}
       </aside>
 
@@ -229,7 +232,7 @@ function FilterSidebar({
       {/* Mobile drawer */}
       <aside
         className={`fsb fsb--mobile${mobileOpen ? ' fsb--mobile-open' : ''}`}
-        aria-label="Product filters"
+        aria-label={t('filter.aria')}
         aria-modal={mobileOpen ? 'true' : undefined}
         inert={!mobileOpen}
       >

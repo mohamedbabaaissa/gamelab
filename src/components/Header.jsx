@@ -4,14 +4,16 @@ import SearchBar from './SearchBar';
 import { useAuth } from '../auth/AuthContext';
 import * as settingsService from '../services/settingsService';
 import useAsync from '../hooks/useAsync';
+import { useI18n } from '../i18n/I18nContext';
+import { ThemeToggle, LanguageSwitcher } from './PrefsControls';
 import './Header.css';
 
 /* ── Nav link definitions ──────────────────── */
 const NAV_LINKS = [
-  { label: 'Home',    to: '/', exact: true },
-  { label: 'Shop',    to: '/shop', exact: true },
-  { label: 'Deals',   to: '/shop?sale=1' },
-  { label: 'Contact', to: '/contact' },
+  { key: 'home',    to: '/', exact: true },
+  { key: 'shop',    to: '/shop', exact: true },
+  { key: 'deals',   to: '/shop?sale=1' },
+  { key: 'contact', to: '/contact' },
 ];
 
 /* ── Inline SVG icons ──────────────────────── */
@@ -38,10 +40,11 @@ function Header({ cartCount = 0 }) {
   const [scrolled, setScrolled]   = useState(false);
   const location = useLocation();
   const { user } = useAuth();
+  const { t } = useI18n();
   const { data: storefront } = useAsync(() => settingsService.getPublicStorefront(), []);
   const storeName = storefront?.name || 'GameLab';
   const accountTo = user ? '/account' : '/login';
-  const accountLabel = user ? 'My account' : 'Account';
+  const accountLabel = user ? t('header.myAccount') : t('header.account');
   const mobileMenuRef = useRef(null);
 
   // Add shadow when page is scrolled
@@ -87,14 +90,14 @@ function Header({ cartCount = 0 }) {
       <div className="container header__inner">
 
         {/* ── Logo ─────────────────────────── */}
-        <Link to="/" className="header__logo" aria-label={`${storeName} — go to homepage`}>
+        <Link to="/" className="header__logo" aria-label={t('header.goHome', { name: storeName })}>
           {storefront?.logo ? <img className="header__logo-image" src={storefront.logo} alt="" /> : <span className="header__logo-mark" aria-hidden="true"><span className="header__logo-dot" /></span>}
           <span className="header__logo-text">{storeName}</span>
         </Link>
 
         {/* ── Desktop nav ──────────────────── */}
-        <nav className="header__nav" aria-label="Main navigation">
-          {NAV_LINKS.map(({ label, to, exact }) => {
+        <nav className="header__nav" aria-label={t('header.mainNav')}>
+          {NAV_LINKS.map(({ key, to, exact }) => {
             const active = isLinkActive(to, exact);
             return (
               <Link
@@ -103,7 +106,7 @@ function Header({ cartCount = 0 }) {
                 className={`header__nav-link${active ? ' header__nav-link--active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
-                <span className="header__nav-link-text">{label}</span>
+                <span className="header__nav-link-text">{t(`header.nav.${key}`)}</span>
                 <span className="header__nav-link-bar" aria-hidden="true" />
               </Link>
             );
@@ -115,11 +118,14 @@ function Header({ cartCount = 0 }) {
           {/* Search */}
           <SearchBar mode="overlay" />
 
+          <LanguageSwitcher />
+          <ThemeToggle />
+
           {/* Cart */}
           <Link
             to="/cart"
             className="header__icon-btn header__icon-btn--cart"
-            aria-label={`Cart${cartCount > 0 ? `, ${cartCount} items` : ', empty'}`}
+            aria-label={cartCount > 0 ? t('header.cartItems', { count: cartCount }) : t('header.cartEmpty')}
           >
             <IconCart />
             <span className={`header__badge${cartCount === 0 ? ' header__badge--zero' : ''}`} aria-hidden="true">
@@ -138,7 +144,7 @@ function Header({ cartCount = 0 }) {
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? t('header.closeMenu') : t('header.openMenu')}
           >
             <span aria-hidden="true" />
             <span aria-hidden="true" />
@@ -160,7 +166,7 @@ function Header({ cartCount = 0 }) {
         id="mobile-menu"
         ref={mobileMenuRef}
         className={`header__mobile-menu${menuOpen ? ' header__mobile-menu--open' : ''}`}
-        aria-label="Mobile navigation"
+        aria-label={t('header.mobileNav')}
         aria-hidden={!menuOpen}
       >
         <div className="header__mobile-header">
@@ -171,7 +177,7 @@ function Header({ cartCount = 0 }) {
           <button
             className="header__mobile-close"
             onClick={() => setMenuOpen(false)}
-            aria-label="Close menu"
+            aria-label={t('header.closeMenu')}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -181,7 +187,7 @@ function Header({ cartCount = 0 }) {
         </div>
 
         <ul className="header__mobile-links">
-          {NAV_LINKS.map(({ label, to, exact }) => (
+          {NAV_LINKS.map(({ key, to, exact }) => (
             <li key={to}>
               <Link
                 to={to}
@@ -189,7 +195,7 @@ function Header({ cartCount = 0 }) {
                 aria-current={isLinkActive(to, exact) ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                {label}
+                {t(`header.nav.${key}`)}
               </Link>
             </li>
           ))}
@@ -199,11 +205,12 @@ function Header({ cartCount = 0 }) {
 
         <div className="header__mobile-actions">
           <Link to="/cart" className="header__mobile-action-link" onClick={() => setMenuOpen(false)}>
-            <IconCart /> Cart <span className="header__mobile-count">{cartCount}</span>
+            <IconCart /> {t('header.cart')} <span className="header__mobile-count">{cartCount}</span>
           </Link>
           <Link to={accountTo} className="header__mobile-action-link" onClick={() => setMenuOpen(false)}>
             <IconUser /> {accountLabel}
           </Link>
+          <div className="header__mobile-prefs"><LanguageSwitcher /><ThemeToggle /></div>
         </div>
       </nav>
     </header>

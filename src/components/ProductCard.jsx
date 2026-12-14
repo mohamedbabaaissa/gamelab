@@ -6,10 +6,12 @@ import './ProductCard.css';
 import { formatPrice } from '../utils/currency';
 import ProductImage from './ProductImage';
 import { DealTimer, useDealCountdown } from './DealTimer';
+import { useI18n } from '../i18n/I18nContext';
 
 function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = false }) {
   const [added, setAdded] = useState(false);
   const cart = useCart();
+  const { t, tCat } = useI18n();
 
   const {
     id, name, brand, category, categoryLabel,
@@ -47,16 +49,16 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
         <ProductImage src={image} alt={name} category={category} className="pc__image" />
         {activeDiscount > 0 && <span className="pc__badge pc__badge--discount">−{activeDiscount}%</span>}
         {activeDiscount > 0 && <DealTimer countdown={countdown} className="pc__badge pc__badge--timer" />}
-        {isNew && !activeDiscount && <span className="pc__badge pc__badge--new">New</span>}
+        {isNew && !activeDiscount && <span className="pc__badge pc__badge--new">{t('pc.new')}</span>}
         {outOfStock && (
-          <div className="pc__oos-overlay"><span>Out of Stock</span></div>
+          <div className="pc__oos-overlay"><span>{t('pc.outOfStock')}</span></div>
         )}
         </Link>
         {onToggleWishlist && (
         <button
           className={`pc__wishlist${isWishlisted ? ' pc__wishlist--active' : ''}`}
           onClick={handleWishlist}
-          aria-label={isWishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+          aria-label={isWishlisted ? t('pc.removeWish', { name }) : t('pc.addWish', { name })}
           type="button"
         >
           <svg width="18" height="18" viewBox="0 0 24 24"
@@ -73,7 +75,7 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
         <div className="pc__meta">
           <span className="pc__brand">{brand}</span>
           <span className="pc__dot" aria-hidden="true">·</span>
-          <Link to={`/category/${category}`} className="pc__category">{categoryLabel}</Link>
+          <Link to={`/category/${category}`} className="pc__category">{tCat(category, categoryLabel)}</Link>
         </div>
         <Link to={`/product/${id}`} className="pc__name">{name}</Link>
         {rating != null && <Rating value={rating} count={reviews} size="sm" showValue />}
@@ -89,9 +91,9 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
           onClick={handleAddToCart}
           disabled={outOfStock}
           type="button"
-          aria-label={outOfStock ? 'Out of stock' : `Add ${name} to cart`}
+          aria-label={outOfStock ? t('pc.outOfStockBtn') : t('pc.addToCartAria', { name })}
         >
-          {outOfStock ? 'Out of stock' : added ? <><CheckIcon /> Added!</> : <><CartIcon /> Add to cart</>}
+          {outOfStock ? t('pc.outOfStockBtn') : added ? <><CheckIcon /> {t('pc.added')}</> : <><CartIcon /> {t('pc.addToCart')}</>}
         </button>
       </div>
     </article>

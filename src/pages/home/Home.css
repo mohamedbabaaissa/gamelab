@@ -16,7 +16,7 @@
   align-items: center;
   overflow: hidden;
   border-radius: 28px;
-  background-color: #f3f2ff;
+  background-color: var(--color-hero-bg);
   background-position: center;
   background-size: cover;
 }
@@ -65,13 +65,13 @@
   min-height: 48px;
   padding: 0 22px;
   border-radius: 999px;
-  background: #5b3df5;
-  color: white;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 650;
   text-decoration: none;
 }
 .home-button:hover {
-  background: #4a2fd6;
+  background: var(--color-accent-dark);
 }
 .home-hero__secondary,
 .home-title__link {
@@ -127,7 +127,7 @@
 }
 .home-category:hover {
   border-color: var(--color-accent);
-  background: #faf9ff;
+  background: var(--color-hover-wash);
   transform: translateY(-2px);
 }
 .home-category__arrow {
@@ -136,7 +136,7 @@
 }
 .home-deals {
   border-radius: 22px;
-  background: #f7f7f9;
+  background: var(--color-deals-bg);
   padding: 34px;
 }
 .home-deal-grid {
@@ -151,7 +151,7 @@
   gap: 14px;
   padding: 14px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--color-surface);
   color: inherit;
   text-decoration: none;
 }
@@ -171,7 +171,7 @@
 .home-deal__savings {
   position: absolute;
   top: 6px;
-  right: 6px;
+  inset-inline-end: 6px;
   padding: 4px 7px;
   border-radius: 6px;
   background: var(--color-accent-soft);
@@ -182,7 +182,7 @@
 .home-deal__timer {
   position: absolute;
   top: 6px;
-  left: 6px;
+  inset-inline-start: 6px;
   padding: 4px 6px;
   border-radius: 6px;
   background: #171621;

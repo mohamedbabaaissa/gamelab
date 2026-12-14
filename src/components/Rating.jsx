@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n/I18nContext';
 import './Rating.css';
 
 /**
@@ -21,6 +22,7 @@ function Rating({
   onChange,
   className = '',
 }) {
+  const { t, formatNumber } = useI18n();
   const stars = Array.from({ length: max }, (_, i) => {
     const filled = value - i;
     if (filled >= 1)  return 'full';
@@ -45,7 +47,7 @@ function Rating({
   return (
     <span
       className={`rating rating--${size} ${interactive ? 'rating--interactive' : ''} ${className}`}
-      aria-label={`${value} out of ${max} stars${count != null ? `, ${count} reviews` : ''}`}
+      aria-label={count != null ? t('rating.ariaReviews', { value, max, count }) : t('rating.aria', { value, max })}
       role={interactive ? 'group' : undefined}
     >
       {/* Stars */}
@@ -58,7 +60,7 @@ function Rating({
             onKeyDown={(e) => handleKey(e, i)}
             tabIndex={interactive ? 0 : undefined}
             role={interactive ? 'button' : undefined}
-            aria-label={interactive ? `Rate ${i + 1} out of ${max}` : undefined}
+            aria-label={interactive ? t('rating.rate', { n: i + 1, max }) : undefined}
           >
             {type === 'full' && <FullStar />}
             {type === 'half' && <HalfStar />}
@@ -74,7 +76,7 @@ function Rating({
 
       {/* Review count */}
       {count != null && (
-        <span className="rating__count">({count.toLocaleString()})</span>
+        <span className="rating__count">({formatNumber(count)})</span>
       )}
     </span>
   );

@@ -43,7 +43,7 @@
   height: 40px;
   border-radius: var(--radius-full);
   background: var(--color-green-primary);
-  color: #fff;
+  color: var(--color-on-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,7 +83,7 @@
   font-size: var(--text-xs);
   color: var(--color-text-faint);
   flex-shrink: 0;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* ── Rating row ─────────────────────────────── */

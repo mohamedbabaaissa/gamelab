@@ -34,6 +34,8 @@ import AdminEmployees     from './admin/AdminEmployees';
 import AdminRoles         from './admin/AdminRoles';
 import AdminPermissions   from './admin/AdminPermissions';
 import AdminActivityLogs  from './admin/AdminActivityLogs';
+import { I18nProvider } from './i18n/I18nContext';
+import { ThemeProvider } from './theme/ThemeContext';
 import './App.css';
 
 /* Scroll to the top whenever the page changes */
@@ -58,6 +60,8 @@ function CustomerLayout() {
 function App() {
   return (
     <BrowserRouter>
+      <I18nProvider>
+      <ThemeProvider>
       <ScrollToTop />
       <Routes>
         {/* Admin area — its own layout, never uses the storefront Header/Footer */}
@@ -103,6 +107,8 @@ function App() {
           <Route path="*"                element={<NotFound />} />
         </Route>
       </Routes>
+      </ThemeProvider>
+      </I18nProvider>
     </BrowserRouter>
   );
 }

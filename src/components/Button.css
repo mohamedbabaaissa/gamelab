@@ -82,7 +82,7 @@
 
 .btn--primary {
   background-color: var(--color-green-primary);
-  color: #fff;
+  color: var(--color-on-ink);
   border-color: var(--color-green-primary);
 }
 .btn--primary:hover:not(:disabled) {

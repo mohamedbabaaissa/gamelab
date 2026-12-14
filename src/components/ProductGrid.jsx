@@ -1,4 +1,5 @@
 import ProductCard from './ProductCard';
+import { useI18n } from '../i18n/I18nContext';
 import './ProductGrid.css';
 
 /**
@@ -17,18 +18,19 @@ import './ProductGrid.css';
 function ProductGrid({
   products = [],
   columns = 4,
-  emptyMessage = 'No products found.',
+  emptyMessage,
   onAddToCart,
   onToggleWishlist,
   wishlist = [],
   loading = false,
   skeletonCount = 8,
 }) {
+  const { t } = useI18n();
   const wishSet = new Set(Array.isArray(wishlist) ? wishlist : [...wishlist]);
 
   if (loading) {
     return (
-      <div className={`pgrid pgrid--cols-${columns}`} aria-busy="true" aria-label="Loading products">
+      <div className={`pgrid pgrid--cols-${columns}`} aria-busy="true" aria-label={t('pc.loadingProducts')}>
         {Array.from({ length: skeletonCount }).map((_, i) => (
           <div key={i} className="pgrid__skeleton" aria-hidden="true">
             <div className="pgrid__skeleton-image" />
@@ -51,7 +53,7 @@ function ProductGrid({
           className="pgrid__empty-icon" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>
-        <p className="pgrid__empty-msg">{emptyMessage}</p>
+        <p className="pgrid__empty-msg">{emptyMessage ?? t('pc.noProducts')}</p>
       </div>
     );
   }

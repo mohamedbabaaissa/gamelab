@@ -10,7 +10,7 @@
 
 .pimg__disc {
   position: absolute;
-  left: 50%;
+  inset-inline-start: 50%;
   top: 50%;
   width: 64%;
   aspect-ratio: 1 / 1;
@@ -22,7 +22,7 @@
 
 .pimg__svg {
   position: absolute;
-  left: 50%;
+  inset-inline-start: 50%;
   top: 50%;
   width: 72%;
   height: auto;

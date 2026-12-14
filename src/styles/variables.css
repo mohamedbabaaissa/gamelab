@@ -13,10 +13,28 @@
 :root {
   /* Brand */
   --color-ink: #0b0b0f;
-  --color-accent: #5b3df5;
-  --color-accent-dark: #4a2fd6;
-  --color-accent-soft: #eceaff;
-  --color-accent-on-dark: #b9aeff;
+  /* Accent: the store owner can change --accent-base from Admin > Settings.
+     Everything else is derived from it, so one colour restyles the whole shop. */
+  --accent-base: #5b3df5;
+  --color-accent: var(--accent-base);
+  --color-accent-dark: color-mix(in srgb, var(--accent-base) 80%, #000);
+  --color-accent-soft: color-mix(in srgb, var(--accent-base) 12%, var(--color-bg));
+  --color-accent-on-dark: color-mix(in srgb, var(--accent-base) 45%, #fff);
+  --color-on-accent: #ffffff;
+  --color-on-ink: #ffffff;
+  --color-surface: #ffffff;
+  --color-overlay: rgba(255, 255, 255, 0.92);
+  --color-scrim: rgba(15, 23, 42, 0.4);
+  --color-hero-bg: #f3f2ff;
+  --color-hero-wash: rgba(250, 249, 255, 0.72);
+  --color-hover-wash: #faf9ff;
+  --color-deals-bg: #f7f7f9;
+  --st-danger-bg: #fef2f2; --st-danger-fg: #b91c1c; --st-danger-bd: #fecaca;
+  --st-warn-bg: #fff7ed;   --st-warn-fg: #c2410c;   --st-warn-bd: #fdba74;
+  --st-ok-bg: #dcfce7;     --st-ok-fg: #15803d;
+  --st-info-bg: #e0f2fe;   --st-info-fg: #0369a1;
+  --st-pink-bg: #fbe6ee;   --st-pink-fg: #a3204f;
+  --st-green-bg: #e4f0ea;  --st-green-fg: #1f6b4f;
 
   /* Legacy names → new palette (do not rename) */
   --color-green-primary: #0b0b0f;
@@ -95,3 +113,56 @@
   --transition-base: 200ms ease;
   --transition-slow: 350ms ease;
 }
+
+/* ============================================
+   Dark mode — set by <html data-theme="dark">.
+   Only the storefront gets it (the admin panel stays light).
+   ============================================ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #f4f4f7;
+  --color-on-ink: #0b0b0f;
+  --color-green-primary: #f4f4f7;
+  --color-green-dark: #d8d8e0;
+  --color-green-light: #2a2a33;
+  --color-green-xlight: #1a1a20;
+  --color-green-glow: rgba(255, 255, 255, 0.08);
+
+  --color-bg: #0e0e12;
+  --color-bg-subtle: #16161b;
+  --color-bg-muted: #1d1d24;
+  --color-surface: #17171d;
+  --color-text: #f4f4f7;
+  --color-text-muted: #a8a8b5;
+  --color-text-faint: #7d7d8a;
+  --color-border: #2a2a33;
+  --color-border-strong: #3a3a46;
+
+  --color-overlay: rgba(23, 23, 29, 0.92);
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --color-hero-bg: #15141f;
+  --color-hero-wash: rgba(14, 14, 18, 0.72);
+  --color-hover-wash: #1b1a26;
+  --color-deals-bg: #121217;
+
+  --st-danger-bg: #3a1618; --st-danger-fg: #fca5a5; --st-danger-bd: #6b2024;
+  --st-warn-bg: #3a2410;   --st-warn-fg: #fdba74;   --st-warn-bd: #6b4216;
+  --st-ok-bg: #12301d;     --st-ok-fg: #86efac;
+  --st-info-bg: #0f2a3a;   --st-info-fg: #7dd3fc;
+  --st-pink-bg: #3a1526;   --st-pink-fg: #f9a8c4;
+  --st-green-bg: #12301f;  --st-green-fg: #86d9b5;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-green: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Arabic: Inter has no Arabic letters, so use Cairo (system fonts as fallback) */
+:root[lang='ar'] {
+  --font-display: 'Cairo', 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Cairo', 'Inter', system-ui, sans-serif;
+}
+:root[lang='ar'] body { letter-spacing: 0; }
+:root[lang='ar'] * { letter-spacing: 0 !important; text-transform: none !important; }

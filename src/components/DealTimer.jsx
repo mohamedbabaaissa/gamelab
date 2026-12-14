@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { useI18n } from '../i18n/I18nContext';
 
 export function useDealCountdown(endsAt) {
+  const { t } = useI18n();
   const [now, setNow] = useState(0);
   useEffect(() => {
     const deadline = Date.parse(endsAt);
@@ -23,13 +25,14 @@ export function useDealCountdown(endsAt) {
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
   const pad = (value) => String(value).padStart(2, '0');
-  const text = !endsAt || now === 0 || !Number.isFinite(deadline) ? '' : `${days ? `${days}d ` : ''}${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  const text = !endsAt || now === 0 || !Number.isFinite(deadline) ? '' : `${days ? t('deal.days_short', { n: days }) : ''}${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   return { expired, text };
 }
 
 export function DealTimer({ countdown, className = '' }) {
+  const { t } = useI18n();
   if (!countdown?.text || countdown.expired) return null;
-  return <span className={`deal-timer ${className}`} aria-label={`Deal ends in ${countdown.text}`} title={`Deal ends in ${countdown.text}`}>
+  return <span className={`deal-timer ${className}`} aria-label={t('deal.ends_in', { time: countdown.text })} title={t('deal.ends_in', { time: countdown.text })}>
     <span aria-hidden="true">⏱</span> {countdown.text}
   </span>;
 }

@@ -39,7 +39,7 @@
 .pc__badge {
   position: absolute;
   top: var(--space-4);
-  left: var(--space-4);
+  inset-inline-start: var(--space-4);
   font-size: 11px;
   font-weight: var(--weight-semibold);
   padding: 5px 10px;
@@ -51,18 +51,18 @@
 
 .pc__badge--discount {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
 }
 
 .pc__badge--new {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .pc__badge--timer {
   top: calc(var(--space-4) + 28px);
-  left: var(--space-4);
-  background: rgba(255, 255, 255, .95);
+  inset-inline-start: var(--space-4);
+  background: var(--color-overlay);
   color: var(--color-ink);
   letter-spacing: 0;
   text-transform: none;
@@ -74,7 +74,7 @@
 .pc__oos-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--color-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,13 +95,13 @@
 .pc__wishlist {
   position: absolute;
   top: var(--space-3);
-  right: var(--space-3);
+  inset-inline-end: var(--space-3);
   width: 40px;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--color-overlay);
   backdrop-filter: blur(4px);
   border-radius: var(--radius-full);
   color: var(--color-text-muted);
@@ -122,7 +122,7 @@
 
 .pc__wishlist:hover {
   color: var(--color-accent);
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .pc__wishlist--active {
@@ -235,7 +235,7 @@
   font-weight: var(--weight-semibold);
   font-family: var(--font-body);
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-full);
   cursor: pointer;

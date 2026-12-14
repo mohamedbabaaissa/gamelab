@@ -1,37 +1,39 @@
 import { Link } from 'react-router-dom';
 import * as settingsService from '../services/settingsService';
 import useAsync from '../hooks/useAsync';
+import { useI18n } from '../i18n/I18nContext';
+import { LanguageSwitcher } from './PrefsControls';
 import './Footer.css';
 
 /* ── Data ──────────────────────────────────── */
 const FOOTER_COLS = [
   {
-    heading: 'Shop',
+    heading: 'footer.shop',
     links: [
-      { label: 'Gaming Mice',  to: '/shop?category=mice' },
-      { label: 'Keyboards',    to: '/shop?category=keyboards' },
-      { label: 'Headsets',     to: '/shop?category=headsets' },
-      { label: 'Controllers',  to: '/shop?category=controllers' },
-      { label: 'Monitors',     to: '/shop?category=monitors' },
-      { label: 'Gaming PCs',   to: '/shop?category=gaming-pcs' },
-      { label: 'Accessories',  to: '/shop?category=accessories' },
+      { cat: 'mice',        to: '/shop?category=mice' },
+      { cat: 'keyboards',    to: '/shop?category=keyboards' },
+      { cat: 'headsets',    to: '/shop?category=headsets' },
+      { cat: 'controllers',  to: '/shop?category=controllers' },
+      { cat: 'monitors',    to: '/shop?category=monitors' },
+      { cat: 'gaming-pcs',   to: '/shop?category=gaming-pcs' },
+      { cat: 'accessories',  to: '/shop?category=accessories' },
     ],
   },
   {
-    heading: 'Customer Support',
+    heading: 'footer.support',
     links: [
-      { label: 'Help center',  to: '/support' },
-      { label: 'Contact Us',   to: '/contact' },
-      { label: 'Shipping',     to: '/shipping' },
-      { label: 'Returns',      to: '/returns' },
-      { label: 'FAQ',          to: '/faq' },
+      { label: 'footer.help',  to: '/support' },
+      { label: 'footer.contact',   to: '/contact' },
+      { label: 'footer.shipping',     to: '/shipping' },
+      { label: 'footer.returns',      to: '/returns' },
+      { label: 'footer.faq',          to: '/faq' },
     ],
   },
   {
-    heading: 'Company',
+    heading: 'footer.company',
     links: [
-      { label: 'Privacy Policy', to: '/privacy' },
-      { label: 'Terms of Use',   to: '/terms' },
+      { label: 'footer.privacy', to: '/privacy' },
+      { label: 'footer.terms',   to: '/terms' },
     ],
   },
 ];
@@ -102,6 +104,7 @@ function Footer() {
   // Only links the admin has entered (Admin → Settings → Social Links) come back, so empty = no icon.
   const { data: links } = useAsync(() => settingsService.getPublicSocial(), []);
   const { data: storefront } = useAsync(() => settingsService.getPublicStorefront(), []);
+  const { t, tCat } = useI18n();
   const storeName = storefront?.name || 'GameLab';
   const visibleSocials = SOCIALS.filter((s) => links?.[s.key]);
 
@@ -113,22 +116,21 @@ function Footer() {
 
         {/* Brand column */}
         <div className="footer__brand">
-          <Link to="/" className="footer__logo" aria-label={`${storeName} home`}>
+          <Link to="/" className="footer__logo" aria-label={t('footer.home', { name: storeName })}>
             {storefront?.logo ? <img className="footer__logo-image" src={storefront.logo} alt="" /> : <span className="footer__logo-mark" aria-hidden="true"><span className="footer__logo-dot" /></span>}
             <span className="footer__logo-text">{storeName}</span>
           </Link>
 
           <p className="footer__about">
-            About {storeName}
+            {t('footer.about', { name: storeName })}
           </p>
           <p className="footer__tagline">
-            Premium gaming gear and accessories from {storeName}.
-            Built for winners.
+            {t('footer.tagline', { name: storeName })}
           </p>
 
           {/* Social links */}
           {visibleSocials.length > 0 && (
-          <div className="footer__socials" role="list" aria-label="Social media">
+          <div className="footer__socials" role="list" aria-label={t('footer.social')}>
             {visibleSocials.map(({ key, label, icon }) => (
               <a
                 key={key}
@@ -149,12 +151,12 @@ function Footer() {
         {/* Link columns */}
         {FOOTER_COLS.map(({ heading, links }) => (
           <div key={heading} className="footer__col">
-            <h3 className="footer__col-heading">{heading}</h3>
+            <h3 className="footer__col-heading">{t(heading)}</h3>
             <ul className="footer__col-list">
-              {links.map(({ label, to }) => (
+              {links.map(({ label, cat, to }) => (
                 <li key={to}>
                   <Link to={to} className="footer__col-link">
-                    {label}
+                    {cat ? tCat(cat) : t(label)}
                   </Link>
                 </li>
               ))}
@@ -167,11 +169,12 @@ function Footer() {
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
           <p className="footer__copy">
-            © {new Date().getFullYear()} {storeName}. All rights reserved.
+            {t('footer.rights', { year: new Date().getFullYear(), name: storeName })}
           </p>
           <p className="footer__credit">
-            Engineered for gamers.
+            {t('footer.credit')}
           </p>
+          <LanguageSwitcher />
         </div>
       </div>
     </footer>

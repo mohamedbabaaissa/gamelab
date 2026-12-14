@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { useI18n } from '../../i18n/I18nContext';
 import { useCart } from '../../context/CartContext';
 import * as productService from '../../services/productService';
 import useAsync from '../../hooks/useAsync';
@@ -14,6 +15,7 @@ const SHIPPING_COST      = STANDARD_SHIPPING;
 function Cart() {
   const { items, removeItem, setQty, subtotal, totalItems } = useCart();
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   const shipping      = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
   const total         = subtotal + shipping;
@@ -29,16 +31,16 @@ function Cart() {
         <div className="container cart-page__empty">
           <div className="cart-empty">
             <div className="cart-empty__icon" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
-            <h1 className="cart-empty__title">Your cart is empty</h1>
+            <h1 className="cart-empty__title">{t('cart.empty.title')}</h1>
             <p className="cart-empty__sub">
-              Looks like you haven't added anything yet.
+              {t('cart.empty.sub')}
             </p>
-            <Button to="/shop" size="lg">Start shopping</Button>
+            <Button to="/shop" size="lg">{t('cart.empty.cta')}</Button>
           </div>
 
           {recommended.length > 0 && (
             <section className="cart-page__recommend">
-              <h2 className="cart-page__recommend-title">Popular picks</h2>
+              <h2 className="cart-page__recommend-title">{t('cart.popular')}</h2>
               <ProductGrid products={recommended} columns={4} />
             </section>
           )}
@@ -51,18 +53,18 @@ function Cart() {
     <main className="cart-page">
       <div className="container">
         <h1 className="cart-page__title">
-          Shopping Cart <span className="cart-page__count">({totalItems} {totalItems === 1 ? 'item' : 'items'})</span>
+          {t('cart.title')} <span className="cart-page__count">({t('cart.items', { count: totalItems })})</span>
         </h1>
 
         <div className="cart-page__layout">
 
           {/* ── Line items ──────────────────── */}
-          <section className="cart-items" aria-label="Cart items">
+          <section className="cart-items" aria-label={t('cart.itemsLabel')}>
             <div className="cart-items__header">
-              <span>Product</span>
-              <span>Price</span>
-              <span>Qty</span>
-              <span>Subtotal</span>
+              <span>{t('cart.col.product')}</span>
+              <span>{t('cart.col.price')}</span>
+              <span>{t('cart.col.qty')}</span>
+              <span>{t('cart.col.subtotal')}</span>
               <span />
             </div>
 
@@ -78,7 +80,7 @@ function Cart() {
                   <span className="cart-item__brand">{item.brand}</span>
                   <Link to={item.href || `/product/${item.id}`} className="cart-item__name">{item.name}</Link>
                   {item.discount && (
-                    <span className="cart-item__badge">−{item.discount}% off</span>
+                    <span className="cart-item__badge">{t('cart.discountOff', { discount: item.discount })}</span>
                   )}
                 </div>
 
@@ -91,7 +93,7 @@ function Cart() {
                     type="button"
                     className="cart-item__qty-btn"
                     onClick={() => setQty(item.id, item.qty - 1)}
-                    aria-label="Decrease"
+                    aria-label={t('cart.decrease')}
                   >−</button>
                   <span className="cart-item__qty-val" aria-live="polite">{item.qty}</span>
                   <button
@@ -99,7 +101,7 @@ function Cart() {
                     className="cart-item__qty-btn"
                     onClick={() => setQty(item.id, item.qty + 1)}
                     disabled={item.qty >= 10}
-                    aria-label="Increase"
+                    aria-label={t('cart.increase')}
                   >+</button>
                 </div>
 
@@ -113,7 +115,7 @@ function Cart() {
                   type="button"
                   className="cart-item__remove"
                   onClick={() => removeItem(item.id)}
-                  aria-label={`Remove ${item.name}`}
+                  aria-label={t('cart.remove', { name: item.name })}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
@@ -129,37 +131,37 @@ function Cart() {
 
             {/* Continue shopping */}
             <div className="cart-items__footer">
-              <Link to="/shop" className="cart-items__continue">← Continue shopping</Link>
+              <Link to="/shop" className="cart-items__continue">{t('cart.continue')}</Link>
             </div>
           </section>
 
           {/* ── Order summary ───────────────── */}
-          <aside className="cart-summary" aria-label="Order summary">
-            <h2 className="cart-summary__title">Order Summary</h2>
+          <aside className="cart-summary" aria-label={t('cart.summary')}>
+            <h2 className="cart-summary__title">{t('cart.summary')}</h2>
 
             <div className="cart-summary__rows">
               <div className="cart-summary__row">
-                <span>Subtotal ({totalItems} items)</span>
+                <span>{t('cart.subtotal', { items: t('cart.items', { count: totalItems }) })}</span>
                 <span>{formatPrice(subtotal)}</span>
               </div>
 
               <div className="cart-summary__row">
-                <span>Shipping</span>
+                <span>{t('cart.shipping')}</span>
                 <span className={shipping === 0 ? 'cart-summary__free' : ''}>
-                  {shipping === 0 ? 'FREE' : formatPrice(shipping)}
+                  {shipping === 0 ? t('cart.free') : formatPrice(shipping)}
                 </span>
               </div>
 
               {shipping > 0 && (
                 <p className="cart-summary__ship-note">
-                  Add {formatPrice((SHIPPING_THRESHOLD - subtotal))} more for free shipping
+                  {t('cart.shipNote', { amount: formatPrice(SHIPPING_THRESHOLD - subtotal) })}
                 </p>
               )}
 
               <div className="cart-summary__divider" />
 
               <div className="cart-summary__row cart-summary__row--total">
-                <span>Total</span>
+                <span>{t('cart.total')}</span>
                 <span>{formatPrice(total)}</span>
               </div>
             </div>
@@ -169,7 +171,7 @@ function Cart() {
               fullWidth
               onClick={() => navigate('/checkout')}
             >
-              Proceed to Checkout
+              {t('cart.checkout')}
             </Button>
 
             <div className="cart-summary__secure">
@@ -179,7 +181,7 @@ function Cart() {
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
               </svg>
-              Secure checkout · SSL encrypted
+              {t('cart.secure')}
             </div>
 
             {/* Accepted payment icons (decorative) */}
@@ -194,7 +196,7 @@ function Cart() {
         {/* ── Recommended ─────────────────── */}
         {recommended.length > 0 && (
           <section className="cart-page__recommend">
-            <h2 className="cart-page__recommend-title">You might also like</h2>
+            <h2 className="cart-page__recommend-title">{t('cart.recommend')}</h2>
             <ProductGrid products={recommended} columns={4} />
           </section>
         )}

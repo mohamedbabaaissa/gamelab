@@ -5,6 +5,7 @@ import useAsync from '../hooks/useAsync';
 import { useAuth } from '../auth/AuthContext';
 import * as productService from '../services/productService';
 import ProductImage from '../components/ProductImage';
+import { DEFAULT_ACCENT, isHex, contrast, applyAccent } from '../theme/color';
 
 const toLocalDateTime = (value) => {
   const date = new Date(value);
@@ -40,7 +41,7 @@ function SettingsBody({ initial, products }) {
   const [profile, setProfile] = useState({ name: user.name, email: user.email });
   const [notify, setNotify] = useState({ orders: false, lowStock: false, reviews: false, news: false, ...(initial.notify ?? {}) });
   const [social, setSocial] = useState({ instagram: '', youtube: '', x: '', discord: '', tiktok: '', facebook: '', ...(initial.social ?? {}) });
-  const [storefront, setStorefront] = useState({ ...initial.storefront, dealProductIds: (initial.storefront?.dealProductIds ?? []).map(String) });
+  const [storefront, setStorefront] = useState({ ...initial.storefront, accentColor: isHex(initial.storefront?.accentColor) ? initial.storefront.accentColor : DEFAULT_ACCENT, dealProductIds: (initial.storefront?.dealProductIds ?? []).map(String) });
   const [dealDiscounts, setDealDiscounts] = useState(() => Object.fromEntries(products.map((product) => [String(product.id), String(product.discount || 15)])));
   const [dealEndsAt, setDealEndsAt] = useState(() => Object.fromEntries(Object.entries(initial.storefront.dealOverrides ?? {}).map(([id, deal]) => [id, deal.dealEndsAt ? toLocalDateTime(deal.dealEndsAt) : ''])));
   const [toast, setToast] = useState('');
@@ -63,6 +64,7 @@ function SettingsBody({ initial, products }) {
       if (section === 'storefront' && saved?.storefront) {
         setStorefront((current) => ({ ...current, logo: saved.storefront.logo || '', heroImage: saved.storefront.heroImage || '' }));
       }
+      if (section === 'storefront' && isHex(values.accentColor)) applyAccent(values.accentColor);
       flash(`${label} saved.`);
     } catch (err) {
       setToast('');
@@ -172,6 +174,16 @@ function SettingsBody({ initial, products }) {
                 <small className="adm-muted">PNG, JPG or WebP · maximum 10 MB.</small>
                 {storefront.heroImage && <button type="button" className="adm-btn adm-btn--ghost adm-branding-remove" onClick={() => setStorefront((value) => ({ ...value, heroImage: '' }))}>Remove background image</button>}
               </div>
+            </div>
+            <div className="adm-branding-panel adm-accent">
+              <div className="adm-branding-panel__heading"><div><h3>Theme color</h3><p>The main color of the store: buttons, links, highlights and badges. Visitors see it everywhere on the shop.</p></div></div>
+              <div className="adm-accent__row">
+                <input id="sf-accent" type="color" aria-label="Theme color" value={storefront.accentColor} onChange={(e) => setStorefront((value) => ({ ...value, accentColor: e.target.value }))} />
+                <code>{storefront.accentColor.toUpperCase()}</code>
+                <span className="adm-accent__sample" style={{ background: storefront.accentColor, color: contrast(storefront.accentColor, '#ffffff') >= contrast(storefront.accentColor, '#0b0b0f') ? '#fff' : '#0b0b0f' }}>Button preview</span>
+                <button type="button" className="adm-btn adm-btn--ghost" onClick={() => setStorefront((value) => ({ ...value, accentColor: DEFAULT_ACCENT }))}>Reset to purple</button>
+              </div>
+              {contrast(storefront.accentColor, '#ffffff') < 2.2 && <small className="adm-muted">This color is very light: links and text in this color can be hard to read on a white page. A darker shade is safer.</small>}
             </div>
             <div className="adm-formactions"><button type="submit" className="adm-btn adm-btn--primary">Save storefront design</button></div>
           </fieldset>

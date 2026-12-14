@@ -18,6 +18,7 @@ import {
   FREE_SHIPPING_THRESHOLD,
 } from "../../utils/currency";
 import ProductImage from "../../components/ProductImage";
+import { useI18n } from "../../i18n/I18nContext";
 
 const TRUCK = (
   <svg
@@ -101,13 +102,14 @@ function Accordion({ title, children, defaultOpen = false }) {
 
 /* ── Qty selector ───────────────────────────── */
 function QtySelector({ value, onChange, max = 10 }) {
+  const { t } = useI18n();
   return (
     <div className="pd-qty">
       <button
         type="button"
         className="pd-qty__btn"
         onClick={() => onChange(Math.max(1, value - 1))}
-        aria-label="Decrease quantity"
+        aria-label={t('pd.qty_decrease')}
       >
         <svg
           width="14"
@@ -125,7 +127,7 @@ function QtySelector({ value, onChange, max = 10 }) {
       <span
         className="pd-qty__val"
         aria-live="polite"
-        aria-label={`Quantity: ${value}`}
+        aria-label={t('pd.qty_label', { n: value })}
       >
         {value}
       </span>
@@ -133,7 +135,7 @@ function QtySelector({ value, onChange, max = 10 }) {
         type="button"
         className="pd-qty__btn"
         onClick={() => onChange(Math.min(max, value + 1))}
-        aria-label="Increase quantity"
+        aria-label={t('pd.qty_increase')}
       >
         <svg
           width="14"
@@ -154,55 +156,61 @@ function QtySelector({ value, onChange, max = 10 }) {
 }
 
 /* ── Mock specs per category ────────────────── */
-function buildSpecs(product) {
+// [label key, literal value | { k: value key }]
+const SPECS_BY_CATEGORY = {
+  mice: [
+    ["connectivity", { k: "wireless" }],
+    ["dpi", { k: "dpi" }],
+    ["buttons", { k: "buttons" }],
+    ["battery", { k: "battery_70" }],
+  ],
+  keyboards: [
+    ["switch", { k: "switch" }],
+    ["layout", { k: "layout" }],
+    ["backlight", { k: "rgb" }],
+    ["connectivity", { k: "usb_wireless" }],
+  ],
+  headsets: [
+    ["driver", "53mm"],
+    ["frequency", "20Hz – 20kHz"],
+    ["connectivity", { k: "wireless" }],
+    ["battery", { k: "battery_30" }],
+  ],
+  controllers: [
+    ["compat", "PS5 / PC"],
+    ["battery", { k: "usbc" }],
+    ["features", { k: "features" }],
+  ],
+  monitors: [
+    ["panel", { k: "panel" }],
+    ["resolution", "1920×1080 / 2560×1440"],
+    ["refresh", { k: "refresh" }],
+    ["response", "1ms GTG"],
+  ],
+  "gaming-pcs": [
+    ["gpu", "NVIDIA RTX 5070 Ti"],
+    ["cpu", "AMD Ryzen 9 9950X"],
+    ["ram", "32GB DDR5-6000"],
+    ["storage", "2TB PCIe 5.0 NVMe"],
+  ],
+  accessories: [
+    ["dimensions", "930 × 400mm"],
+    ["surface", { k: "surface" }],
+    ["base", { k: "base" }],
+  ],
+};
+
+function buildSpecs(product, t, categoryLabel) {
   const base = [
-    { label: "Brand", value: product.brand },
-    { label: "Category", value: product.categoryLabel },
-    { label: "SKU", value: product.id.toUpperCase() },
+    { label: t("pd.spec_brand"), value: product.brand },
+    { label: t("pd.spec_category"), value: categoryLabel },
+    { label: t("pd.spec_sku"), value: product.id.toUpperCase() },
   ];
-  const byCategory = {
-    mice: [
-      { label: "Connectivity", value: "Wireless" },
-      { label: "DPI Range", value: "Up to 25,600 DPI" },
-      { label: "Buttons", value: "11 Programmable" },
-      { label: "Battery", value: "70 Hours" },
-    ],
-    keyboards: [
-      { label: "Switch Type", value: "Mechanical / Optical" },
-      { label: "Layout", value: "Full-size / TKL" },
-      { label: "Backlighting", value: "Per-key RGB" },
-      { label: "Connectivity", value: "USB / Wireless" },
-    ],
-    headsets: [
-      { label: "Driver Size", value: "53mm" },
-      { label: "Frequency", value: "20Hz – 20kHz" },
-      { label: "Connectivity", value: "Wireless" },
-      { label: "Battery", value: "Up to 30 Hours" },
-    ],
-    controllers: [
-      { label: "Compatibility", value: "PS5 / PC" },
-      { label: "Battery", value: "USB-C Rechargeable" },
-      { label: "Features", value: "Haptic Feedback, Adaptive Triggers" },
-    ],
-    monitors: [
-      { label: "Panel", value: "IPS / Rapid IPS" },
-      { label: "Resolution", value: "1920×1080 / 2560×1440" },
-      { label: "Refresh Rate", value: "Up to 280Hz" },
-      { label: "Response Time", value: "1ms GTG" },
-    ],
-    "gaming-pcs": [
-      { label: "GPU", value: "NVIDIA RTX 5070 Ti" },
-      { label: "CPU", value: "AMD Ryzen 9 9950X" },
-      { label: "RAM", value: "32GB DDR5-6000" },
-      { label: "Storage", value: "2TB PCIe 5.0 NVMe" },
-    ],
-    accessories: [
-      { label: "Dimensions", value: "930 × 400mm" },
-      { label: "Surface", value: "Micro-textured cloth" },
-      { label: "Base", value: "Non-slip rubber" },
-    ],
-  };
-  return [...base, ...(byCategory[product.category] ?? [])];
+  const extra = (SPECS_BY_CATEGORY[product.category] ?? []).map(([label, value]) => ({
+    label: t(`pd.spec_${label}`),
+    value: typeof value === "string" ? value : t(`pd.val_${value.k}`),
+  }));
+  return [...base, ...extra];
 }
 
 /* ─────────────────────────────────────────────
@@ -212,6 +220,8 @@ function ProductView({ product, reviews, related }) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { user } = useAuth();
+  const { t, tServer, tCat, formatNumber } = useI18n();
+  const categoryLabel = tCat(product.category, product.categoryLabel);
 
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
@@ -246,36 +256,36 @@ function ProductView({ product, reviews, related }) {
     try {
       await reviewService.create({ productId: product.id, ...reviewForm });
       setReviewForm({ rating: 5, title: '', body: '' });
-      setReviewMessage('Thanks for your review. It will appear after moderation.');
+      setReviewMessage(t('pd.form_thanks'));
     } catch (error) {
-      setReviewError(error.message);
+      setReviewError(tServer(error.message));
     } finally {
       setReviewSaving(false);
     }
   };
 
-  const specs = buildSpecs(product);
+  const specs = buildSpecs(product, t, categoryLabel);
 
   return (
     <main className="pd">
       {/* ── Breadcrumb ──────────────────────── */}
       <div className="pd__breadcrumb-bar">
         <div className="container">
-          <nav className="pd__breadcrumb" aria-label="Breadcrumb">
+          <nav className="pd__breadcrumb" aria-label={t('pd.breadcrumb')}>
             <Link to="/" className="pd__bc-link">
-              Home
+              {t('pd.home')}
             </Link>
             <span className="pd__bc-sep" aria-hidden="true">
               /
             </span>
             <Link to="/shop" className="pd__bc-link">
-              Shop
+              {t('pd.shop')}
             </Link>
             <span className="pd__bc-sep" aria-hidden="true">
               /
             </span>
             <Link to={`/category/${product.category}`} className="pd__bc-link">
-              {product.categoryLabel}
+              {categoryLabel}
             </Link>
             <span className="pd__bc-sep" aria-hidden="true">
               /
@@ -305,20 +315,20 @@ function ProductView({ product, reviews, related }) {
               <span className="pd__img-badge">−{product.discount}%</span>
             )}
             {product.isNew && !product.discount && (
-              <span className="pd__img-badge pd__img-badge--new">New</span>
+              <span className="pd__img-badge pd__img-badge--new">{t('pd.badge_new')}</span>
             )}
           </div>
 
           {/* Thumbnails */}
           {images.length > 1 && (
-            <div className="pd__thumbs" role="list" aria-label="Product images">
+            <div className="pd__thumbs" role="list" aria-label={t('pd.images')}>
               {images.map((src, i) => (
                 <button
                   key={i}
                   type="button"
                   className={`pd__thumb${activeImg === i ? " pd__thumb--active" : ""}`}
                   onClick={() => setActiveImg(i)}
-                  aria-label={`View image ${i + 1}`}
+                  aria-label={t('pd.view_image', { n: i + 1 })}
                   role="listitem"
                 >
                   <ProductImage src={src} alt="" category={product.category} />
@@ -336,7 +346,7 @@ function ProductView({ product, reviews, related }) {
               to={`/category/${product.category}`}
               className="pd__category-link"
             >
-              {product.categoryLabel}
+              {categoryLabel}
             </Link>
             <span className="pd__brand">{product.brand}</span>
           </div>
@@ -360,7 +370,7 @@ function ProductView({ product, reviews, related }) {
                   ?.scrollIntoView({ behavior: "smooth" })
               }
             >
-              {reviews.length} review{reviews.length !== 1 ? "s" : ""}
+              {t('pd.reviews_link', { count: reviews.length })}
             </button>
           </div>
 
@@ -373,8 +383,10 @@ function ProductView({ product, reviews, related }) {
                   {formatPrice(product.oldPrice)}
                 </span>
                 <span className="pd__savings">
-                  You save {formatPrice(product.oldPrice - product.price)} (
-                  {product.discount}%)
+                  {t('pd.savings', {
+                    amount: formatPrice(product.oldPrice - product.price),
+                    percent: product.discount ?? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100),
+                  })}
                 </span>
               </>
             )}
@@ -385,17 +397,17 @@ function ProductView({ product, reviews, related }) {
             className={`pd__stock pd__stock--${outOfStock ? "out" : product.stock < 10 ? "low" : "in"}`}
           >
             {outOfStock
-              ? "Out of stock"
+              ? t('pd.stock_out')
               : product.stock < 10
-                ? `Only ${product.stock} left in stock`
-                : "In stock"}
+                ? t('pd.stock_low', { count: product.stock })
+                : t('pd.stock_in')}
           </div>
 
           {/* Quantity + actions */}
           {!outOfStock && (
             <div className="pd__actions">
               <div className="pd__qty-row">
-                <span className="pd__qty-label">Quantity</span>
+                <span className="pd__qty-label">{t('pd.quantity')}</span>
                 <QtySelector
                   value={qty}
                   onChange={setQty}
@@ -410,7 +422,7 @@ function ProductView({ product, reviews, related }) {
                   onClick={handleAddToCart}
                   className={addedToCart ? "pd__add-btn--added" : ""}
                 >
-                  {addedToCart ? "Added to cart" : "Add to Cart"}
+                  {addedToCart ? t('pd.added') : t('pd.add_to_cart')}
                 </Button>
                 <Button
                   size="lg"
@@ -418,7 +430,7 @@ function ProductView({ product, reviews, related }) {
                   fullWidth
                   onClick={handleBuyNow}
                 >
-                  Buy Now
+                  {t('pd.buy_now')}
                 </Button>
               </div>
 
@@ -440,15 +452,14 @@ function ProductView({ product, reviews, related }) {
                 >
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                 </svg>
-                {wishlisted ? "Saved to wishlist" : "Add to wishlist"}
+                {wishlisted ? t('pd.wishlist_saved') : t('pd.wishlist_add')}
               </button>
             </div>
           )}
 
           {outOfStock && (
             <div className="pd__oos-msg">
-              This product is currently unavailable. Check back soon or browse
-              alternatives below.
+              {t('pd.unavailable')}
             </div>
           )}
 
@@ -457,10 +468,10 @@ function ProductView({ product, reviews, related }) {
             {[
               {
                 icon: TRUCK,
-                text: `Free shipping over ${formatPrice(FREE_SHIPPING_THRESHOLD)}`,
+                text: t('pd.trust_shipping', { amount: formatPrice(FREE_SHIPPING_THRESHOLD) }),
               },
-              { icon: RETURN, text: "Free 30-day returns" },
-              { icon: SHIELD, text: "2-year warranty" },
+              { icon: RETURN, text: t('pd.trust_returns') },
+              { icon: SHIELD, text: t('pd.trust_warranty') },
             ].map(({ icon, text }) => (
               <span key={text} className="pd__trust-badge">
                 {icon} {text}
@@ -472,7 +483,7 @@ function ProductView({ product, reviews, related }) {
 
       {/* ── Tabs / Accordions ───────────────── */}
       <div className="container pd__details">
-        <Accordion title="Description" defaultOpen>
+        <Accordion title={t('pd.tab_description')} defaultOpen>
           <p className="pd__desc-text">{product.description}</p>
           {product.tags?.length > 0 && (
             <div className="pd__tags">
@@ -485,7 +496,7 @@ function ProductView({ product, reviews, related }) {
           )}
         </Accordion>
 
-        <Accordion title="Specifications">
+        <Accordion title={t('pd.tab_specs')}>
           <table className="pd__spec-table">
             <tbody>
               {specs.map(({ label, value }) => (
@@ -498,29 +509,28 @@ function ProductView({ product, reviews, related }) {
           </table>
         </Accordion>
 
-        <Accordion title="Shipping & Returns">
+        <Accordion title={t('pd.tab_shipping')}>
           <div className="pd__shipping-grid">
             <div className="pd__shipping-item">
-              <strong>Standard shipping</strong>
+              <strong>{t('pd.ship_standard_title')}</strong>
               <p>
-                {formatPrice(STANDARD_SHIPPING)}, or free on orders over{" "}
-                {formatPrice(FREE_SHIPPING_THRESHOLD)}. Estimated 3–5 business
-                days.
+                {t('pd.ship_standard', {
+                  price: formatPrice(STANDARD_SHIPPING),
+                  threshold: formatPrice(FREE_SHIPPING_THRESHOLD),
+                })}
               </p>
             </div>
             <div className="pd__shipping-item">
-              <strong>Express shipping</strong>
-              <p>
-                {formatPrice(EXPRESS_SHIPPING)}. Estimated 1–2 business days.
-              </p>
+              <strong>{t('pd.ship_express_title')}</strong>
+              <p>{t('pd.ship_express', { price: formatPrice(EXPRESS_SHIPPING) })}</p>
             </div>
             <div className="pd__shipping-item">
-              <strong>Returns</strong>
-              <p>Free 30-day returns on all items in original condition.</p>
+              <strong>{t('pd.ship_returns_title')}</strong>
+              <p>{t('pd.ship_returns')}</p>
             </div>
             <div className="pd__shipping-item">
-              <strong>Warranty</strong>
-              <p>2-year manufacturer warranty included on all products.</p>
+              <strong>{t('pd.ship_warranty_title')}</strong>
+              <p>{t('pd.ship_warranty')}</p>
             </div>
           </div>
         </Accordion>
@@ -528,14 +538,14 @@ function ProductView({ product, reviews, related }) {
         {/* Reviews */}
         <div id="pd-reviews" className="pd__reviews-section">
           <div className="pd__reviews-header">
-            <h2 className="pd__reviews-title">Customer Reviews</h2>
+            <h2 className="pd__reviews-title">{t('pd.reviews_title')}</h2>
             {reviews.length > 0 && (
               <div className="pd__reviews-summary">
                 <span className="pd__reviews-score">{product.rating}</span>
                 <div>
                   <Rating value={product.rating} size="md" />
                   <span className="pd__reviews-count">
-                    {product.reviews.toLocaleString()} reviews
+                    {t('pd.reviews_count', { count: product.reviews, n: formatNumber(product.reviews) })}
                   </span>
                 </div>
               </div>
@@ -550,21 +560,21 @@ function ProductView({ product, reviews, related }) {
             </div>
           ) : (
             <p className="pd__reviews-empty">
-              No approved reviews yet for this product.
+              {t('pd.reviews_empty')}
             </p>
           )}
           {user?.role === 'user' ? (
             <form className="pd-review-form" onSubmit={submitReview}>
-              <h3>Write a review</h3>
-              <label>Rating<select value={reviewForm.rating} onChange={(event) => setReviewForm((form) => ({ ...form, rating: Number(event.target.value) }))}><option value={5}>5 — Excellent</option><option value={4}>4 — Very good</option><option value={3}>3 — Good</option><option value={2}>2 — Fair</option><option value={1}>1 — Poor</option></select></label>
-              <label>Title<input required maxLength={120} value={reviewForm.title} onChange={(event) => setReviewForm((form) => ({ ...form, title: event.target.value }))} /></label>
-              <label>Your review<textarea required minLength={10} maxLength={3000} rows={4} value={reviewForm.body} onChange={(event) => setReviewForm((form) => ({ ...form, body: event.target.value }))} /></label>
+              <h3>{t('pd.form_title')}</h3>
+              <label>{t('pd.form_rating')}<select value={reviewForm.rating} onChange={(event) => setReviewForm((form) => ({ ...form, rating: Number(event.target.value) }))}><option value={5}>{t('pd.rating_5')}</option><option value={4}>{t('pd.rating_4')}</option><option value={3}>{t('pd.rating_3')}</option><option value={2}>{t('pd.rating_2')}</option><option value={1}>{t('pd.rating_1')}</option></select></label>
+              <label>{t('pd.form_review_title')}<input required maxLength={120} value={reviewForm.title} onChange={(event) => setReviewForm((form) => ({ ...form, title: event.target.value }))} /></label>
+              <label>{t('pd.form_body')}<textarea required minLength={10} maxLength={3000} rows={4} value={reviewForm.body} onChange={(event) => setReviewForm((form) => ({ ...form, body: event.target.value }))} /></label>
               {reviewError && <p role="alert">{reviewError}</p>}
               {reviewMessage && <p role="status">{reviewMessage}</p>}
-              <Button type="submit" disabled={reviewSaving}>{reviewSaving ? 'Submitting…' : 'Submit review'}</Button>
+              <Button type="submit" disabled={reviewSaving}>{reviewSaving ? t('pd.form_submitting') : t('pd.form_submit')}</Button>
             </form>
           ) : (
-            <p className="pd__reviews-empty"><Link to="/login">Sign in as a customer</Link> to write a review.</p>
+            <p className="pd__reviews-empty"><Link to="/login">{t('pd.signin_link')}</Link>{t('pd.signin_suffix')}</p>
           )}
         </div>
       </div>
@@ -574,12 +584,12 @@ function ProductView({ product, reviews, related }) {
         <section className="pd__related">
           <div className="container">
             <div className="pd__related-header">
-              <h2 className="pd__related-title">You might also like</h2>
+              <h2 className="pd__related-title">{t('pd.related_title')}</h2>
               <Link
                 to={`/category/${product.category}`}
                 className="pd__related-link"
               >
-                View all {product.categoryLabel} →
+                {t('pd.related_all', { category: categoryLabel })}
               </Link>
             </div>
             <ProductGrid products={related} columns={4} />
@@ -593,6 +603,7 @@ function ProductView({ product, reviews, related }) {
 /* Loads product, its reviews and related products through the services */
 function ProductDetail() {
   const { id } = useParams();
+  const { t } = useI18n();
   const { data, loading, error, reload } = useAsync(async () => {
     const [products, reviews] = await Promise.all([
       productService.list(),
@@ -608,7 +619,7 @@ function ProductDetail() {
     return { product, reviews, related };
   }, [id]);
 
-  if (loading) return <PageLoading label="Loading product…" />;
+  if (loading) return <PageLoading label={t('pd.loading')} />;
   if (error)
     return (
       <main>

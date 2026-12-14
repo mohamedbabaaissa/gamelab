@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useI18n } from '../i18n/I18nContext';
 import './SearchBar.css';
 
 const SearchIcon = () => (
@@ -29,7 +30,9 @@ const CloseIcon = () => (
  * @param {string}  placeholder
  * @param {function} onSearch   — called with the query string on submit
  */
-function SearchBar({ mode = 'overlay', placeholder = 'Search gaming gear…', onSearch }) {
+function SearchBar({ mode = 'overlay', placeholder, onSearch }) {
+  const { t } = useI18n();
+  const ph = placeholder ?? t('search.placeholder');
   const [open, setOpen] = useState(mode === 'inline');
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
@@ -79,7 +82,7 @@ function SearchBar({ mode = 'overlay', placeholder = 'Search gaming gear…', on
           type="button"
           className="searchbar__trigger"
           onClick={() => setOpen(true)}
-          aria-label="Open search"
+          aria-label={t('search.open')}
           aria-expanded={open}
         >
           <SearchIcon />
@@ -96,10 +99,10 @@ function SearchBar({ mode = 'overlay', placeholder = 'Search gaming gear…', on
                   ref={inputRef}
                   type="search"
                   className="searchbar__input"
-                  placeholder={placeholder}
+                  placeholder={ph}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  aria-label="Search products"
+                  aria-label={t('search.aria')}
                   autoComplete="off"
                 />
                 {query && (
@@ -107,14 +110,14 @@ function SearchBar({ mode = 'overlay', placeholder = 'Search gaming gear…', on
                     type="button"
                     className="searchbar__clear"
                     onClick={() => { setQuery(''); inputRef.current?.focus(); }}
-                    aria-label="Clear search"
+                    aria-label={t('search.clear')}
                   >
                     <CloseIcon />
                   </button>
                 )}
-                <button type="submit" className="searchbar__submit">Search</button>
+                <button type="submit" className="searchbar__submit">{t('search.submit')}</button>
               </form>
-              <button type="button" className="searchbar__close" onClick={handleClose} aria-label="Close search">
+              <button type="button" className="searchbar__close" onClick={handleClose} aria-label={t('search.close')}>
                 <CloseIcon />
               </button>
             </div>
@@ -132,10 +135,10 @@ function SearchBar({ mode = 'overlay', placeholder = 'Search gaming gear…', on
         ref={inputRef}
         type="search"
         className="searchbar__input"
-        placeholder={placeholder}
+        placeholder={ph}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        aria-label="Search products"
+        aria-label={t('search.aria')}
         autoComplete="off"
       />
       {query && (
@@ -143,7 +146,7 @@ function SearchBar({ mode = 'overlay', placeholder = 'Search gaming gear…', on
           type="button"
           className="searchbar__clear"
           onClick={() => setQuery('')}
-          aria-label="Clear search"
+          aria-label={t('search.clear')}
         >
           <CloseIcon />
         </button>

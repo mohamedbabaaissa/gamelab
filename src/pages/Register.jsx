@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import { useAuth } from '../auth/AuthContext';
+import { useI18n } from '../i18n/I18nContext';
 import './Auth.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,7 +22,6 @@ function scorePassword(pw) {
   if (/[^A-Za-z0-9]/.test(pw)) score += 1;
   return score;
 }
-const STRENGTH_LABELS = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'];
 
 function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
@@ -31,6 +31,8 @@ function Register() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
   const { register } = useAuth();
+  const { t, tServer } = useI18n();
+  const msg = (m) => (m.startsWith('auth.') ? t(m) : tServer(m));
 
   const strength = scorePassword(form.password);
 
@@ -41,15 +43,15 @@ function Register() {
 
   const validate = () => {
     const next = {};
-    if (form.name.trim().length < 2) next.name = 'Please enter your full name.';
-    if (!form.email.trim()) next.email = 'Email is required.';
-    else if (!EMAIL_RE.test(form.email.trim())) next.email = 'Enter a valid email address.';
-    if (!form.password) next.password = 'Password is required.';
-    else if (form.password.length < 8) next.password = 'Use at least 8 characters.';
+    if (form.name.trim().length < 2) next.name = 'auth.register.errName';
+    if (!form.email.trim()) next.email = 'auth.register.errEmail';
+    else if (!EMAIL_RE.test(form.email.trim())) next.email = 'auth.errValidEmail';
+    if (!form.password) next.password = 'auth.register.errPasswordRequired';
+    else if (form.password.length < 8) next.password = 'auth.register.errPasswordShort';
     else if (!/\d/.test(form.password) || !/[A-Za-z]/.test(form.password))
-      next.password = 'Include at least one letter and one number.';
-    if (!form.confirm) next.confirm = 'Please confirm your password.';
-    else if (form.confirm !== form.password) next.confirm = 'Passwords do not match.';
+      next.password = 'auth.register.errPasswordMix';
+    if (!form.confirm) next.confirm = 'auth.register.errConfirm';
+    else if (form.confirm !== form.password) next.confirm = 'auth.register.errMismatch';
     return next;
   };
 
@@ -65,7 +67,7 @@ function Register() {
       await register({ name: form.name, email: form.email, password: form.password });
       setDone(true);
     } catch (err) {
-      setServerError(err.message || 'Could not create your account. Please try again.');
+      setServerError(err.message || 'auth.register.failed');
     } finally {
       setSubmitting(false);
     }
@@ -74,15 +76,15 @@ function Register() {
   return (
     <main className="auth">
       <aside className="auth__visual" aria-hidden="true">
-        <span className="auth__visual-tag">Join GameLab</span>
-        <h2 className="auth__visual-title">Your next <span>upgrade</span> starts here.</h2>
+        <span className="auth__visual-tag">{t('auth.register.tag')}</span>
+        <h2 className="auth__visual-title">{t('auth.register.heroPre')} <span>{t('auth.register.heroEm')}</span>{t('auth.register.heroPost')}</h2>
         <p className="auth__visual-text">
-          Create an account to unlock a smoother way to shop premium gaming gear.
+          {t('auth.register.heroText')}
         </p>
         <ul className="auth__perks">
-          <li><IconCheck /> Free account, no commitment</li>
-          <li><IconCheck /> Track every order</li>
-          <li><IconCheck /> Member-only offers</li>
+          <li><IconCheck /> {t('auth.register.perk1')}</li>
+          <li><IconCheck /> {t('auth.register.perk2')}</li>
+          <li><IconCheck /> {t('auth.register.perk3')}</li>
         </ul>
       </aside>
 
@@ -90,60 +92,60 @@ function Register() {
         <div className="auth__card">
           {done ? (
             <>
-              <h1 className="auth__title">You're all set</h1>
+              <h1 className="auth__title">{t('auth.register.doneTitle')}</h1>
               <p className="auth__subtitle">
-                Welcome, {form.name.trim().split(' ')[0]}! Your account has been created and you are signed in.
+                {t('auth.register.doneText', { name: form.name.trim().split(' ')[0] })}
               </p>
               <p className="auth__switch">
-                <Link to="/account" className="auth__link">Go to my account</Link>
+                <Link to="/account" className="auth__link">{t('auth.register.goAccount')}</Link>
                 {' · '}
-                <Link to="/shop" className="auth__link">Continue shopping</Link>
+                <Link to="/shop" className="auth__link">{t('auth.register.continueShopping')}</Link>
               </p>
             </>
           ) : (
             <>
-              <h1 className="auth__title">Create your account</h1>
-              <p className="auth__subtitle">It only takes a minute.</p>
+              <h1 className="auth__title">{t('auth.register.title')}</h1>
+              <p className="auth__subtitle">{t('auth.register.subtitle')}</p>
 
               <form className="auth__form" onSubmit={handleSubmit} noValidate>
                 <div className={`field ${errors.name ? 'field--error' : ''}`}>
-                  <label className="field__label" htmlFor="reg-name">Full name</label>
+                  <label className="field__label" htmlFor="reg-name">{t('auth.register.name')}</label>
                   <input
                     id="reg-name" className="field__input" type="text" autoComplete="name"
-                    placeholder="Jane Doe" value={form.name} onChange={update('name')}
+                    placeholder={t('auth.register.namePlaceholder')} value={form.name} onChange={update('name')}
                     aria-invalid={Boolean(errors.name)}
                   />
-                  {errors.name && <p className="field__error">{errors.name}</p>}
+                  {errors.name && <p className="field__error">{t(errors.name)}</p>}
                 </div>
 
                 <div className={`field ${errors.email ? 'field--error' : ''}`}>
-                  <label className="field__label" htmlFor="reg-email">Email</label>
+                  <label className="field__label" htmlFor="reg-email">{t('auth.email')}</label>
                   <input
                     id="reg-email" className="field__input" type="email" autoComplete="email"
-                    placeholder="you@example.com" value={form.email} onChange={update('email')}
+                    placeholder={t('auth.emailPlaceholder')} value={form.email} onChange={update('email')}
                     aria-invalid={Boolean(errors.email)}
                   />
-                  {errors.email && <p className="field__error">{errors.email}</p>}
+                  {errors.email && <p className="field__error">{t(errors.email)}</p>}
                 </div>
 
                 <div className={`field ${errors.password ? 'field--error' : ''}`}>
-                  <label className="field__label" htmlFor="reg-password">Password</label>
+                  <label className="field__label" htmlFor="reg-password">{t('auth.password')}</label>
                   <div className="field__control">
                     <input
                       id="reg-password" className="field__input field__input--pw"
                       type={showPw ? 'text' : 'password'} autoComplete="new-password"
-                      placeholder="At least 8 characters" value={form.password}
+                      placeholder={t('auth.register.passwordPlaceholder')} value={form.password}
                       onChange={update('password')} aria-invalid={Boolean(errors.password)}
                     />
                     <button
                       type="button" className="field__toggle"
                       onClick={() => setShowPw((s) => !s)}
-                      aria-label={showPw ? 'Hide password' : 'Show password'}
+                      aria-label={showPw ? t('auth.hidePassword') : t('auth.showPassword')}
                     >
-                      {showPw ? 'Hide' : 'Show'}
+                      {showPw ? t('auth.hide') : t('auth.show')}
                     </button>
                   </div>
-                  {errors.password && <p className="field__error">{errors.password}</p>}
+                  {errors.password && <p className="field__error">{t(errors.password)}</p>}
                   {form.password && (
                     <div className="strength" aria-live="polite">
                       <div className="strength__bars">
@@ -154,31 +156,31 @@ function Register() {
                           />
                         ))}
                       </div>
-                      <span className="strength__label">Strength: {STRENGTH_LABELS[strength]}</span>
+                      <span className="strength__label">{t('auth.register.strength', { label: t(`auth.register.strength${strength}`) })}</span>
                     </div>
                   )}
                 </div>
 
                 <div className={`field ${errors.confirm ? 'field--error' : ''}`}>
-                  <label className="field__label" htmlFor="reg-confirm">Confirm password</label>
+                  <label className="field__label" htmlFor="reg-confirm">{t('auth.register.confirm')}</label>
                   <input
                     id="reg-confirm" className="field__input"
                     type={showPw ? 'text' : 'password'} autoComplete="new-password"
-                    placeholder="Re-enter your password" value={form.confirm}
+                    placeholder={t('auth.register.confirmPlaceholder')} value={form.confirm}
                     onChange={update('confirm')} aria-invalid={Boolean(errors.confirm)}
                   />
-                  {errors.confirm && <p className="field__error">{errors.confirm}</p>}
+                  {errors.confirm && <p className="field__error">{t(errors.confirm)}</p>}
                 </div>
 
-                {serverError && <p className="auth__notice" role="alert">{serverError}</p>}
+                {serverError && <p className="auth__notice" role="alert">{msg(serverError)}</p>}
 
                 <Button type="submit" variant="primary" size="lg" fullWidth disabled={submitting}>
-                  {submitting ? 'Creating account…' : 'Create Account'}
+                  {submitting ? t('auth.register.submitting') : t('auth.register.submit')}
                 </Button>
               </form>
 
               <p className="auth__switch">
-                Already have an account? <Link to="/login" className="auth__link">Login</Link>
+                {t('auth.register.haveAccount')} <Link to="/login" className="auth__link">{t('auth.register.login')}</Link>
               </p>
             </>
           )}

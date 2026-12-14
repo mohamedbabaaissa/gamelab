@@ -75,9 +75,9 @@
 .pd__img-badge {
   position: absolute;
   top: var(--space-4);
-  left: var(--space-4);
+  inset-inline-start: var(--space-4);
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
   padding: var(--space-1) var(--space-3);
@@ -216,8 +216,8 @@
   width: fit-content;
 }
 .pd__stock--in  { background: var(--color-green-xlight); color: var(--color-accent); }
-.pd__stock--low { background: #fff7ed; color: #c2410c; }
-.pd__stock--out { background: #fef2f2; color: #b91c1c; }
+.pd__stock--low { background: var(--st-warn-bg); color: var(--st-warn-fg); }
+.pd__stock--out { background: var(--st-danger-bg); color: var(--st-danger-fg); }
 
 /* Actions */
 .pd__actions { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -261,8 +261,8 @@
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
-  border-left: 1.5px solid var(--color-border);
-  border-right: 1.5px solid var(--color-border);
+  border-inline-start: 1.5px solid var(--color-border);
+  border-inline-end: 1.5px solid var(--color-border);
   line-height: 40px;
 }
 
@@ -295,11 +295,11 @@
 
 .pd__oos-msg {
   padding: var(--space-4);
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  background: var(--st-danger-bg);
+  border: 1px solid var(--st-danger-bd);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
-  color: #b91c1c;
+  color: var(--st-danger-fg);
   line-height: 1.6;
 }
 
@@ -340,7 +340,7 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-5) var(--space-6);
-  text-align: left;
+  text-align: start;
   transition: background-color var(--transition-fast);
 }
 .pd-acc__head:hover { background: var(--color-bg-subtle); }
@@ -395,7 +395,7 @@
   color: var(--color-text);
   width: 35%;
   vertical-align: top;
-  border-right: 1px solid var(--color-border);
+  border-inline-end: 1px solid var(--color-border);
 }
 .pd__spec-value {
   padding: var(--space-3) var(--space-4);
