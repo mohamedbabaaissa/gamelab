@@ -199,8 +199,12 @@
 
 @media (max-width: 480px) {
   .footer__main {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6) var(--space-5);
   }
+
+  /* Shop on the left, Support and Company stacked on the right: no empty side */
+  .footer__main > :nth-child(2) { grid-row: span 2; }
 
   .footer__bottom-inner {
     flex-direction: column;
