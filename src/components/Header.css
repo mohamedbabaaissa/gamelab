@@ -147,6 +147,7 @@
   align-items: center;
   gap: var(--space-1);
   flex-shrink: 0;
+  margin-inline-start: auto; /* when the nav is hidden (phones) keep the icons on the far side */
 }
 
 .header__icon-btn {
