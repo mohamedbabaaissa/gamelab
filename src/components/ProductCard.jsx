@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import Rating from './Rating';
 import './ProductCard.css';
 import { formatPrice } from '../utils/currency';
 import ProductImage from './ProductImage';
@@ -16,7 +15,7 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
   const {
     id, name, brand, category, categoryLabel,
     price, oldPrice, discount, dealEndsAt,
-    rating, reviews, stock, image, isNew,
+    stock, image, isNew,
   } = product;
 
   const outOfStock = stock === 0;
@@ -78,7 +77,6 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
           <Link to={`/category/${category}`} className="pc__category">{tCat(category, categoryLabel)}</Link>
         </div>
         <Link to={`/product/${id}`} className="pc__name">{name}</Link>
-        {rating != null && <Rating value={rating} count={reviews} size="sm" showValue />}
         <div className="pc__pricing">
           <span className="pc__price">{formatPrice(activePrice)}</span>
           {activeOldPrice && <span className="pc__old-price">{formatPrice(activeOldPrice)}</span>}

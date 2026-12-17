@@ -25,7 +25,6 @@ const FOOTER_COLS = [
       { label: 'footer.help',  to: '/support' },
       { label: 'footer.contact',   to: '/contact' },
       { label: 'footer.shipping',     to: '/shipping' },
-      { label: 'footer.returns',      to: '/returns' },
       { label: 'footer.faq',          to: '/faq' },
     ],
   },

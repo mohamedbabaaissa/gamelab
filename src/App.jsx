@@ -100,7 +100,6 @@ function App() {
           <Route path="/contact"         element={<Contact />} />
           <Route path="/support"         element={<Support />} />
           <Route path="/shipping"        element={<Info topic="shipping" />} />
-          <Route path="/returns"         element={<Info topic="returns" />} />
           <Route path="/faq"             element={<Info topic="faq" />} />
           <Route path="/privacy"         element={<Info topic="privacy" />} />
           <Route path="/terms"           element={<Info topic="terms" />} />

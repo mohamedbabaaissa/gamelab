@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import SearchBar from './SearchBar';
-import { useAuth } from '../auth/AuthContext';
 import * as settingsService from '../services/settingsService';
 import useAsync from '../hooks/useAsync';
 import { useI18n } from '../i18n/I18nContext';
@@ -26,25 +25,14 @@ const IconCart = () => (
   </svg>
 );
 
-const IconUser = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-    <circle cx="12" cy="7" r="4"/>
-  </svg>
-);
-
 /* ── Component ─────────────────────────────── */
 function Header({ cartCount = 0 }) {
   const [menuOpen, setMenuOpen]   = useState(false);
   const [scrolled, setScrolled]   = useState(false);
   const location = useLocation();
-  const { user } = useAuth();
   const { t } = useI18n();
   const { data: storefront } = useAsync(() => settingsService.getPublicStorefront(), []);
   const storeName = storefront?.name || 'GameLab';
-  const accountTo = user ? '/account' : '/login';
-  const accountLabel = user ? t('header.myAccount') : t('header.account');
   const mobileMenuRef = useRef(null);
 
   // Add shadow when page is scrolled
@@ -133,10 +121,6 @@ function Header({ cartCount = 0 }) {
             </span>
           </Link>
 
-          {/* Account */}
-          <Link to={accountTo} className="header__icon-btn header__icon-btn--account" aria-label={accountLabel}>
-            <IconUser />
-          </Link>
 
           {/* Hamburger — mobile only */}
           <button
@@ -206,9 +190,6 @@ function Header({ cartCount = 0 }) {
         <div className="header__mobile-actions">
           <Link to="/cart" className="header__mobile-action-link" onClick={() => setMenuOpen(false)}>
             <IconCart /> {t('header.cart')} <span className="header__mobile-count">{cartCount}</span>
-          </Link>
-          <Link to={accountTo} className="header__mobile-action-link" onClick={() => setMenuOpen(false)}>
-            <IconUser /> {accountLabel}
           </Link>
           <div className="header__mobile-prefs"><LanguageSwitcher /><ThemeToggle /></div>
         </div>

@@ -1,21 +1,19 @@
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
-import { formatPrice, FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING, EXPRESS_SHIPPING } from '../utils/currency';
 import { useI18n } from '../i18n/I18nContext';
 import './Info.css';
 
 /* Store information for the footer's support and legal pages (text lives in i18n/locales/auth.js). */
-const TOPICS = { shipping: 3, returns: 3, faq: 4, privacy: 3, terms: 3 };
+const TOPICS = { shipping: 3, faq: 4, privacy: 3, terms: 3 };
 
 function Info({ topic }) {
   const { t } = useI18n();
   const count = TOPICS[topic];
   if (!count) return null;
-  const prices = { free: formatPrice(FREE_SHIPPING_THRESHOLD), standard: formatPrice(STANDARD_SHIPPING), express: formatPrice(EXPRESS_SHIPPING) };
   const title = t(`info.${topic}.title`);
   const sections = Array.from({ length: count }, (_, i) => ({
     h: t(`info.${topic}.s${i + 1}.h`),
-    p: t(`info.${topic}.s${i + 1}.p`, prices),
+    p: t(`info.${topic}.s${i + 1}.p`),
   }));
 
   return (

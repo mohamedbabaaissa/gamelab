@@ -6,11 +6,6 @@
  */
 export const CURRENCY_CODE = 'DZD';
 
-/** Store policy numbers (DZD) — shared by Cart, Checkout, Home, Product page and Info. */
-export const FREE_SHIPPING_THRESHOLD = 7000;
-export const STANDARD_SHIPPING = 800;
-export const EXPRESS_SHIPPING = 1500;
-
 let currencyLang = 'en';
 /** Called by the language provider so every price follows the visitor's language. */
 export function setCurrencyLang(lang) { currencyLang = lang; }

@@ -6,19 +6,16 @@ import useAsync from '../../hooks/useAsync';
 import ProductGrid from '../../components/ProductGrid';
 import Button from '../../components/Button';
 import './Cart.css';
-import { formatPrice, STANDARD_SHIPPING, FREE_SHIPPING_THRESHOLD } from '../../utils/currency';
+import { formatPrice } from '../../utils/currency';
 import ProductImage from '../../components/ProductImage';
 
-const SHIPPING_THRESHOLD = FREE_SHIPPING_THRESHOLD;
-const SHIPPING_COST      = STANDARD_SHIPPING;
 
 function Cart() {
   const { items, removeItem, setQty, subtotal, totalItems } = useCart();
   const navigate = useNavigate();
   const { t } = useI18n();
 
-  const shipping      = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
-  const total         = subtotal + shipping;
+  const total         = subtotal;
   // Recommendations are optional: while loading (or if the request fails) the cart still works.
   const { data: allProducts } = useAsync(() => productService.list(), []);
   const recommended   = productService.selectFeatured(allProducts ?? [])
@@ -147,21 +144,13 @@ function Cart() {
 
               <div className="cart-summary__row">
                 <span>{t('cart.shipping')}</span>
-                <span className={shipping === 0 ? 'cart-summary__free' : ''}>
-                  {shipping === 0 ? t('cart.free') : formatPrice(shipping)}
-                </span>
+                <span>{t('cart.shipAtCheckout')}</span>
               </div>
-
-              {shipping > 0 && (
-                <p className="cart-summary__ship-note">
-                  {t('cart.shipNote', { amount: formatPrice(SHIPPING_THRESHOLD - subtotal) })}
-                </p>
-              )}
 
               <div className="cart-summary__divider" />
 
               <div className="cart-summary__row cart-summary__row--total">
-                <span>{t('cart.total')}</span>
+                <span>{t('checkout.subtotal')}</span>
                 <span>{formatPrice(total)}</span>
               </div>
             </div>

@@ -1,27 +1,25 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/Button';
-import { formatPrice, FREE_SHIPPING_THRESHOLD } from '../../utils/currency';
 import { useI18n } from '../../i18n/I18nContext';
 import './Support.css';
 
 /* Help-center landing page (design: "How can we help?") */
 const TOPICS = [
   { n: 1, to: '/shipping', tint: 'a' },
-  { n: 2, to: '/returns',  tint: 'b' },
   { n: 3, to: '/faq',      tint: 'c' },
   { n: 4, to: '/contact',  tint: 'd' },
 ];
-const FAQ_COUNT = 5;
+const FAQ_IDS = [1, 3, 4, 5];
 
 function Support() {
   const [open, setOpen] = useState(0);
   const [query, setQuery] = useState('');
   const { t } = useI18n();
-  const allFaqs = Array.from({ length: FAQ_COUNT }, (_, i) => ({
-    id: i + 1,
-    q: t(`support.faq${i + 1}.q`),
-    a: t(`support.faq${i + 1}.a`, { free: formatPrice(FREE_SHIPPING_THRESHOLD) }),
+  const allFaqs = FAQ_IDS.map((id) => ({
+    id,
+    q: t(`support.faq${id}.q`),
+    a: t(`support.faq${id}.a`),
   }));
 
   const q = query.trim().toLowerCase();

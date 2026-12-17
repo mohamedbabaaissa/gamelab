@@ -6,26 +6,11 @@ import { useI18n } from '../../i18n/I18nContext';
 import { useCart } from '../../context/CartContext';
 import Button from '../../components/Button';
 import './Checkout.css';
-import { formatPrice, STANDARD_SHIPPING, EXPRESS_SHIPPING, FREE_SHIPPING_THRESHOLD } from '../../utils/currency';
+import { formatPrice } from '../../utils/currency';
+import { WILAYA_DELIVERY_RATES, deliveryPrice } from '../../utils/delivery';
 import ProductImage from '../../components/ProductImage';
 
-/* ── Algeria wilayas (48) ───────────────────── */
-const WILAYAS = [
-  'Adrar','Chlef','Laghouat','Oum El Bouaghi','Batna','Béjaïa','Biskra',
-  'Béchar','Blida','Bouira','Tamanrasset','Tébessa','Tlemcen','Tiaret',
-  'Tizi Ouzou','Alger','Djelfa','Jijel','Sétif','Saïda','Skikda',
-  'Sidi Bel Abbès','Annaba','Guelma','Constantine','Médéa','Mostaganem',
-  'M\'Sila','Mascara','Ouargla','Oran','El Bayadh','Illizi','Bordj Bou Arréridj',
-  'Boumerdès','El Tarf','Tindouf','Tissemsilt','El Oued','Khenchela',
-  'Souk Ahras','Tipaza','Mila','Aïn Defla','Naâma','Aïn Témouchent',
-  'Ghardaïa','Relizane',
-];
-
-const DELIVERY_OPTIONS = [
-  { id: 'standard', price: STANDARD_SHIPPING },
-  { id: 'express',  price: EXPRESS_SHIPPING },
-  { id: 'pickup',   price: 0 },
-];
+const WILAYAS = Object.keys(WILAYA_DELIVERY_RATES);
 
 
 /* ── Field component ────────────────────────── */
@@ -64,11 +49,8 @@ function Checkout() {
   });
   const [errors, setErrors] = useState({});
 
-  const deliveryOption = DELIVERY_OPTIONS.find(d => d.id === form.delivery);
-  // Standard delivery is free once the order reaches the free-shipping threshold
-  const priceFor      = (opt) => (opt.id === 'standard' && subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : opt.price);
-  const shippingCost   = deliveryOption ? priceFor(deliveryOption) : 0;
-  const total          = subtotal + shippingCost;
+  const shippingCost   = form.wilaya ? deliveryPrice(form.wilaya, form.deliverTo) : null;
+  const total          = subtotal + (shippingCost ?? 0);
 
   if (!items.length && !placed) {
     return (
@@ -116,6 +98,7 @@ function Checkout() {
     if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = t('checkout.err.email');
     if (!form.phone.trim()) e.phone = t('checkout.err.phone');
     if (!form.wilaya) e.wilaya = t('checkout.err.wilaya');
+    if (form.wilaya && deliveryPrice(form.wilaya, form.deliverTo) === null) e.delivery = t('checkout.delivery.unavailable');
     if (!form.commune.trim()) e.commune = t('checkout.err.commune');
     if (!form.address.trim()) e.address = t('checkout.err.address');
     setErrors(e);
@@ -173,7 +156,7 @@ function Checkout() {
         <div className="co-summary__row">
           <span>{t('checkout.shipping')}</span>
           <span className={shippingCost === 0 ? 'co-summary__free' : ''}>
-            {shippingCost === 0 ? t('checkout.free') : formatPrice(shippingCost)}
+            {shippingCost === null ? '—' : formatPrice(shippingCost)}
           </span>
         </div>
         <div className="co-summary__divider" />
@@ -229,7 +212,7 @@ function Checkout() {
                 <div className="co-grid-2">
                   <Field label={t('checkout.wilaya')} error={errors.wilaya}>
                     <select className={`co-input co-input--select${errors.wilaya ? ' co-input--error' : ''}`}
-                      value={form.wilaya} onChange={set('wilaya')}>
+                    value={form.wilaya} onChange={set('wilaya')}>
                       <option value="">{t('checkout.wilaya.ph')}</option>
                       {WILAYAS.map(w => (
                         <option key={w} value={w}>{w}</option>
@@ -241,6 +224,8 @@ function Checkout() {
                       type="text" placeholder={t('checkout.commune.ph')} value={form.commune} onChange={set('commune')} />
                   </Field>
                 </div>
+                {form.wilaya && shippingCost === null && <p className="co-field__error" role="alert">{t('checkout.delivery.unavailable')}</p>}
+                {form.wilaya && shippingCost !== null && <p className="co-delivery-price">{t('checkout.delivery.price', { price: formatPrice(shippingCost) })}</p>}
                 <Field label={form.deliverTo === 'office' ? t('checkout.address.office') : t('checkout.address.home')} error={errors.address}>
                   <input className={`co-input${errors.address ? ' co-input--error' : ''}`}
                     type="text"

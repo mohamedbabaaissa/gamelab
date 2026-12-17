@@ -1,15 +1,12 @@
 import { Link } from 'react-router-dom';
 import * as productService from '../../services/productService';
 import * as categoryService from '../../services/categoryService';
-import * as reviewService from '../../services/reviewService';
 import * as settingsService from '../../services/settingsService';
 import { PageLoading, ErrorState } from '../../components/DataState';
 import ProductGrid from '../../components/ProductGrid';
-import ReviewCard from '../../components/ReviewCard';
 import useAsync from '../../hooks/useAsync';
 import { formatPrice } from '../../utils/currency';
 import ProductImage from '../../components/ProductImage';
-import Rating from '../../components/Rating';
 import { DealTimer, useDealCountdown } from '../../components/DealTimer';
 import { useI18n } from '../../i18n/I18nContext';
 import './Home.css';
@@ -32,7 +29,7 @@ function HomeDealCard({ product }) {
       <DealTimer countdown={countdown} className="home-deal__timer" />
       <span className="home-deal__savings">{t('home.save', { pct: product.discount })}</span>
     </div>
-    <div className="home-deal__info"><span>{product.brand}</span><strong>{product.name}</strong><Rating value={product.rating} count={product.reviews} size="sm" /><div><b>{formatPrice(product.price)}</b>{product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}</div></div>
+    <div className="home-deal__info"><span>{product.brand}</span><strong>{product.name}</strong><div><b>{formatPrice(product.price)}</b>{product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}</div></div>
   </Link>;
 }
 
@@ -40,9 +37,8 @@ function Home() {
   const { t, tCat } = useI18n();
   const productsQ = useAsync(() => productService.list(), []);
   const categoriesQ = useAsync(() => categoryService.list(), []);
-  const reviewsQ = useAsync(() => reviewService.listTop(3), []);
   const storefrontQ = useAsync(() => settingsService.getPublicStorefront(), []);
-  const queries = [productsQ, categoriesQ, reviewsQ, storefrontQ];
+  const queries = [productsQ, categoriesQ, storefrontQ];
   if (queries.some((query) => query.loading)) return <PageLoading label={t('home.loading')} />;
   const failed = queries.find((query) => query.error);
   if (failed) return <main className="home"><ErrorState error={failed.error} onRetry={() => queries.forEach((query) => query.reload())} /></main>;
@@ -75,7 +71,6 @@ function Home() {
 
     {deals.length > 0 && <section className="home-section home-deals"><SectionTitle eyebrow={storefront.dealEyebrow || t('home.dealEyebrow')} title={storefront.dealTitle || t('home.dealTitle')} to="/shop?sale=1" link={t('home.seeDeals')} /><div className="home-deal-grid">{deals.map((product) => <HomeDealCard key={product.id} product={product} />)}</div></section>}
 
-    {reviewsQ.data.length > 0 && <section className="home-section home-reviews"><SectionTitle eyebrow={t('home.community')} title={t('home.madeFor')} to={null} /><div className="home-review-grid">{reviewsQ.data.map((review) => <ReviewCard key={review.id} review={review} showProduct />)}</div></section>}
   </main>;
 }
 

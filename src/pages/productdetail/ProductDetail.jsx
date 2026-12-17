@@ -1,58 +1,16 @@
 import { useState } from "react";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import * as productService from "../../services/productService";
-import * as reviewService from "../../services/reviewService";
 import useAsync from "../../hooks/useAsync";
 import { PageLoading, ErrorState } from "../../components/DataState";
 import { useCart } from "../../context/CartContext";
-import { useAuth } from "../../auth/AuthContext";
-import Rating from "../../components/Rating";
-import ReviewCard from "../../components/ReviewCard";
 import ProductGrid from "../../components/ProductGrid";
 import Button from "../../components/Button";
 import "./ProductDetail.css";
-import {
-  formatPrice,
-  STANDARD_SHIPPING,
-  EXPRESS_SHIPPING,
-  FREE_SHIPPING_THRESHOLD,
-} from "../../utils/currency";
+import { formatPrice } from "../../utils/currency";
 import ProductImage from "../../components/ProductImage";
 import { useI18n } from "../../i18n/I18nContext";
 
-const TRUCK = (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
-    <circle cx="7" cy="17.5" r="1.8" />
-    <circle cx="17" cy="17.5" r="1.8" />
-  </svg>
-);
-const RETURN = (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M9 14 4 9l5-5" />
-    <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
-  </svg>
-);
 const SHIELD = (
   <svg
     width="16"
@@ -216,21 +174,16 @@ function buildSpecs(product, t, categoryLabel) {
 /* ─────────────────────────────────────────────
    ProductDetail page
 ───────────────────────────────────────────── */
-function ProductView({ product, reviews, related }) {
+function ProductView({ product, related }) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
-  const { user } = useAuth();
-  const { t, tServer, tCat, formatNumber } = useI18n();
+  const { t, tCat } = useI18n();
   const categoryLabel = tCat(product.category, product.categoryLabel);
 
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
   const [wishlisted, setWishlisted] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
-  const [reviewForm, setReviewForm] = useState({ rating: 5, title: '', body: '' });
-  const [reviewMessage, setReviewMessage] = useState('');
-  const [reviewError, setReviewError] = useState('');
-  const [reviewSaving, setReviewSaving] = useState(false);
 
   const images = product.images?.length ? product.images : [product.image];
   const outOfStock = product.stock === 0;
@@ -246,22 +199,6 @@ function ProductView({ product, reviews, related }) {
     if (outOfStock) return;
     addToCart(product, qty);
     navigate("/checkout");
-  };
-
-  const submitReview = async (event) => {
-    event.preventDefault();
-    setReviewError('');
-    setReviewMessage('');
-    setReviewSaving(true);
-    try {
-      await reviewService.create({ productId: product.id, ...reviewForm });
-      setReviewForm({ rating: 5, title: '', body: '' });
-      setReviewMessage(t('pd.form_thanks'));
-    } catch (error) {
-      setReviewError(tServer(error.message));
-    } finally {
-      setReviewSaving(false);
-    }
   };
 
   const specs = buildSpecs(product, t, categoryLabel);
@@ -353,27 +290,6 @@ function ProductView({ product, reviews, related }) {
 
           <h1 className="pd__name">{product.name}</h1>
 
-          {/* Rating */}
-          <div className="pd__rating-row">
-            <Rating
-              value={product.rating}
-              count={product.reviews}
-              size="md"
-              showValue
-            />
-            <button
-              type="button"
-              className="pd__reviews-link"
-              onClick={() =>
-                document
-                  .getElementById("pd-reviews")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              {t('pd.reviews_link', { count: reviews.length })}
-            </button>
-          </div>
-
           {/* Pricing */}
           <div className="pd__pricing">
             <span className="pd__price">{formatPrice(product.price)}</span>
@@ -463,21 +379,7 @@ function ProductView({ product, reviews, related }) {
             </div>
           )}
 
-          {/* Trust badges */}
-          <div className="pd__trust">
-            {[
-              {
-                icon: TRUCK,
-                text: t('pd.trust_shipping', { amount: formatPrice(FREE_SHIPPING_THRESHOLD) }),
-              },
-              { icon: RETURN, text: t('pd.trust_returns') },
-              { icon: SHIELD, text: t('pd.trust_warranty') },
-            ].map(({ icon, text }) => (
-              <span key={text} className="pd__trust-badge">
-                {icon} {text}
-              </span>
-            ))}
-          </div>
+          <div className="pd__trust"><span className="pd__trust-badge">{SHIELD} {t('pd.trust_warranty')}</span></div>
         </div>
       </div>
 
@@ -513,20 +415,7 @@ function ProductView({ product, reviews, related }) {
           <div className="pd__shipping-grid">
             <div className="pd__shipping-item">
               <strong>{t('pd.ship_standard_title')}</strong>
-              <p>
-                {t('pd.ship_standard', {
-                  price: formatPrice(STANDARD_SHIPPING),
-                  threshold: formatPrice(FREE_SHIPPING_THRESHOLD),
-                })}
-              </p>
-            </div>
-            <div className="pd__shipping-item">
-              <strong>{t('pd.ship_express_title')}</strong>
-              <p>{t('pd.ship_express', { price: formatPrice(EXPRESS_SHIPPING) })}</p>
-            </div>
-            <div className="pd__shipping-item">
-              <strong>{t('pd.ship_returns_title')}</strong>
-              <p>{t('pd.ship_returns')}</p>
+              <p>{t('pd.ship_wilaya')}</p>
             </div>
             <div className="pd__shipping-item">
               <strong>{t('pd.ship_warranty_title')}</strong>
@@ -535,48 +424,6 @@ function ProductView({ product, reviews, related }) {
           </div>
         </Accordion>
 
-        {/* Reviews */}
-        <div id="pd-reviews" className="pd__reviews-section">
-          <div className="pd__reviews-header">
-            <h2 className="pd__reviews-title">{t('pd.reviews_title')}</h2>
-            {reviews.length > 0 && (
-              <div className="pd__reviews-summary">
-                <span className="pd__reviews-score">{product.rating}</span>
-                <div>
-                  <Rating value={product.rating} size="md" />
-                  <span className="pd__reviews-count">
-                    {t('pd.reviews_count', { count: product.reviews, n: formatNumber(product.reviews) })}
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {reviews.length > 0 ? (
-            <div className="pd__reviews-grid">
-              {reviews.map((review) => (
-                <ReviewCard key={review.id} review={review} />
-              ))}
-            </div>
-          ) : (
-            <p className="pd__reviews-empty">
-              {t('pd.reviews_empty')}
-            </p>
-          )}
-          {user?.role === 'user' ? (
-            <form className="pd-review-form" onSubmit={submitReview}>
-              <h3>{t('pd.form_title')}</h3>
-              <label>{t('pd.form_rating')}<select value={reviewForm.rating} onChange={(event) => setReviewForm((form) => ({ ...form, rating: Number(event.target.value) }))}><option value={5}>{t('pd.rating_5')}</option><option value={4}>{t('pd.rating_4')}</option><option value={3}>{t('pd.rating_3')}</option><option value={2}>{t('pd.rating_2')}</option><option value={1}>{t('pd.rating_1')}</option></select></label>
-              <label>{t('pd.form_review_title')}<input required maxLength={120} value={reviewForm.title} onChange={(event) => setReviewForm((form) => ({ ...form, title: event.target.value }))} /></label>
-              <label>{t('pd.form_body')}<textarea required minLength={10} maxLength={3000} rows={4} value={reviewForm.body} onChange={(event) => setReviewForm((form) => ({ ...form, body: event.target.value }))} /></label>
-              {reviewError && <p role="alert">{reviewError}</p>}
-              {reviewMessage && <p role="status">{reviewMessage}</p>}
-              <Button type="submit" disabled={reviewSaving}>{reviewSaving ? t('pd.form_submitting') : t('pd.form_submit')}</Button>
-            </form>
-          ) : (
-            <p className="pd__reviews-empty"><Link to="/login">{t('pd.signin_link')}</Link>{t('pd.signin_suffix')}</p>
-          )}
-        </div>
       </div>
 
       {/* ── Related products ────────────────── */}
@@ -600,15 +447,12 @@ function ProductView({ product, reviews, related }) {
   );
 }
 
-/* Loads product, its reviews and related products through the services */
+/* Loads product and related products through the services */
 function ProductDetail() {
   const { id } = useParams();
   const { t } = useI18n();
   const { data, loading, error, reload } = useAsync(async () => {
-    const [products, reviews] = await Promise.all([
-      productService.list(),
-      reviewService.listByProduct(id),
-    ]);
+    const products = await productService.list();
     const product = products.find((p) => p.id === id) ?? null;
     const related = product
       ? productService
@@ -616,7 +460,7 @@ function ProductDetail() {
           .filter((p) => p.id !== id)
           .slice(0, 4)
       : [];
-    return { product, reviews, related };
+    return { product, related };
   }, [id]);
 
   if (loading) return <PageLoading label={t('pd.loading')} />;
@@ -631,7 +475,6 @@ function ProductDetail() {
     <ProductView
       key={id}
       product={data.product}
-      reviews={data.reviews}
       related={data.related}
     />
   );
