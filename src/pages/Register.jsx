@@ -97,7 +97,7 @@ function Register() {
                 {t('auth.register.doneText', { name: form.name.trim().split(' ')[0] })}
               </p>
               <p className="auth__switch">
-                <Link to="/account" className="auth__link">{t('auth.register.goAccount')}</Link>
+                <Link to="/" className="auth__link">{t('auth.register.goAccount')}</Link>
                 {' · '}
                 <Link to="/shop" className="auth__link">{t('auth.register.continueShopping')}</Link>
               </p>
@@ -180,7 +180,7 @@ function Register() {
               </form>
 
               <p className="auth__switch">
-                {t('auth.register.haveAccount')} <Link to="/login" className="auth__link">{t('auth.register.login')}</Link>
+                {t('auth.register.haveAccount')} <Link to="/ramona" className="auth__link">{t('auth.register.login')}</Link>
               </p>
             </>
           )}

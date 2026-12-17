@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useCart } from './context/CartContext';
-import { GuestOnly, RequireAuth, RequireStaff, RequirePermission, AdminHome } from './auth/RouteGuards';
+import { GuestOnly, RequireStaff, RequirePermission, AdminHome } from './auth/RouteGuards';
 import Header        from './components/Header';
 import Footer        from './components/Footer';
 import Home          from './pages/home/Home';
@@ -18,7 +18,6 @@ import ResetPassword  from './pages/ResetPassword';
 import Contact       from './pages/Contact';
 import Info          from './pages/Info';
 import Support       from './pages/support/Support';
-import Account       from './pages/account/Account';
 import AdminLayout        from './admin/AdminLayout';
 import AdminDashboard     from './admin/AdminDashboard';
 import AdminProducts      from './admin/AdminProducts';
@@ -66,7 +65,7 @@ function App() {
       <Routes>
         {/* Admin area — its own layout, never uses the storefront Header/Footer */}
         {/* Only admins and employees get in; each page then checks its own permission. */}
-        <Route path="/admin" element={<RequireStaff><AdminLayout /></RequireStaff>}>
+        <Route path="/scott" element={<RequireStaff><AdminLayout /></RequireStaff>}>
           <Route index                element={<AdminHome><AdminDashboard /></AdminHome>} />
           <Route path="products"      element={<RequirePermission permission="products.view"><AdminProducts /></RequirePermission>} />
           <Route path="products/add"  element={<RequirePermission anyOf={['products.create', 'products.edit']}><AdminAddProduct /></RequirePermission>} />
@@ -81,7 +80,7 @@ function App() {
           <Route path="permissions"   element={<RequirePermission adminOnly><AdminPermissions /></RequirePermission>} />
           <Route path="logs"          element={<RequirePermission permission="logs.view"><AdminActivityLogs /></RequirePermission>} />
           <Route path="settings"      element={<RequirePermission permission="settings.view"><AdminSettings /></RequirePermission>} />
-          <Route path="*"             element={<Navigate to="/admin" replace />} />
+          <Route path="*"             element={<Navigate to="/scott" replace />} />
         </Route>
 
         {/* Customer storefront */}
@@ -92,11 +91,10 @@ function App() {
           <Route path="/product/:id"     element={<ProductDetail />} />
           <Route path="/cart"            element={<CartPage />} />
           <Route path="/checkout"        element={<Checkout />} />
-          <Route path="/login"           element={<GuestOnly><Login /></GuestOnly>} />
+          <Route path="/ramona"          element={<GuestOnly><Login /></GuestOnly>} />
           <Route path="/register"        element={<GuestOnly><Register /></GuestOnly>} />
           <Route path="/forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
           <Route path="/reset-password"  element={<ResetPassword />} />
-          <Route path="/account"         element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="/contact"         element={<Contact />} />
           <Route path="/support"         element={<Support />} />
           <Route path="/shipping"        element={<Info topic="shipping" />} />

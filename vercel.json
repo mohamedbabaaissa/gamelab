@@ -4,6 +4,9 @@
     { "source": "/api/:path*", "destination": "https://gamelabback2.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
+  "routes": [
+    { "src": "^/(?:admin|aadmin|account|login)(?:/.*)?$", "status": 404 }
+  ],
   "headers": [
     {
       "source": "/(.*)",

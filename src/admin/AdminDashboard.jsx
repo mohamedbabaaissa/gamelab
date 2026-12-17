@@ -115,7 +115,7 @@ function DashboardBody({ stats: data }) {
         <section className="adm-card adm-card--flush">
           <div className="adm-card__head adm-card__head--pad">
             <h2 className="adm-card__title">Recent Orders</h2>
-            {can('orders.view') && <Link to="/admin/orders" className="adm-link">View all</Link>}
+            {can('orders.view') && <Link to="/scott/orders" className="adm-link">View all</Link>}
           </div>
           <div className="adm-tablewrap">
             <table className="adm-table">
@@ -140,7 +140,7 @@ function DashboardBody({ stats: data }) {
         <section className="adm-card">
           <div className="adm-card__head">
             <h2 className="adm-card__title">Low Stock Products</h2>
-            {can('inventory.view') && <Link to="/admin/inventory" className="adm-link">Inventory</Link>}
+            {can('inventory.view') && <Link to="/scott/inventory" className="adm-link">Inventory</Link>}
           </div>
           {lowStock.length === 0 ? (
             <p className="adm-empty">All products are well stocked.</p>

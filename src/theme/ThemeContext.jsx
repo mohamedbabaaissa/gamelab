@@ -16,7 +16,7 @@ export function ThemeProvider({ children }) {
     return saved === 'dark' || saved === 'light' ? saved : systemDark() ? 'dark' : 'light';
   });
   // The admin panel is always light: the dark theme is for customers.
-  const forceLight = useLocation().pathname.startsWith('/admin');
+  const forceLight = useLocation().pathname.startsWith('/scott');
 
   useEffect(() => {
     const root = document.documentElement;

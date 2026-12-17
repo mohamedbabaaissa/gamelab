@@ -123,7 +123,7 @@ function ProductForm({ categories, editing }) {
       if (editing) await productService.update(editing.id, product);
       else await productService.create(product);
       setSaved(true);
-      timer.current = setTimeout(() => navigate('/admin/products'), 900);
+      timer.current = setTimeout(() => navigate('/scott/products'), 900);
     } catch (err) {
       setActionError(err.message);
       setSaving(false);
@@ -137,7 +137,7 @@ function ProductForm({ categories, editing }) {
       <PageHeader
         title={editing ? 'Edit Product' : 'Add Product'}
                 subtitle="Demo data — changes are kept until you refresh the page."
-        actions={<Link to="/admin/products" className="adm-btn">Back to products</Link>}
+        actions={<Link to="/scott/products" className="adm-btn">Back to products</Link>}
       />
 
       {saved && <p className="adm-alert adm-alert--success" role="status">Product saved. Redirecting to the list…</p>}
@@ -234,7 +234,7 @@ function ProductForm({ categories, editing }) {
           </section>
 
           <div className="adm-formactions">
-            <Link to="/admin/products" className="adm-btn">Cancel</Link>
+            <Link to="/scott/products" className="adm-btn">Cancel</Link>
             <button type="submit" className="adm-btn adm-btn--primary" disabled={saved || saving}>Save Product</button>
           </div>
         </div>

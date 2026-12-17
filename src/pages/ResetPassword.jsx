@@ -60,7 +60,7 @@ function ResetPassword() {
           {done ? (
             <>
               <p className="auth__notice" role="status">{t('auth.reset.done')}</p>
-              <p className="auth__switch"><Link to="/login" className="auth__link">{t('auth.reset.goLogin')}</Link></p>
+              <p className="auth__switch"><Link to="/ramona" className="auth__link">{t('auth.reset.goLogin')}</Link></p>
             </>
           ) : !token ? (
             <>

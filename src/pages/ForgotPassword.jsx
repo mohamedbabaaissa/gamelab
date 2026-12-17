@@ -49,7 +49,7 @@ function ForgotPassword() {
               <p className="auth__notice" role="status">
                 {t('auth.forgot.sent')}
               </p>
-              <p className="auth__switch"><Link to="/login" className="auth__link">{t('auth.backToLogin')}</Link></p>
+              <p className="auth__switch"><Link to="/ramona" className="auth__link">{t('auth.backToLogin')}</Link></p>
             </>
           ) : (
             <>
@@ -73,7 +73,7 @@ function ForgotPassword() {
                   {submitting ? t('auth.forgot.submitting') : t('auth.forgot.submit')}
                 </Button>
               </form>
-              <p className="auth__switch"><Link to="/login" className="auth__link">{t('auth.backToLogin')}</Link></p>
+              <p className="auth__switch"><Link to="/ramona" className="auth__link">{t('auth.backToLogin')}</Link></p>
             </>
           )}
         </div>

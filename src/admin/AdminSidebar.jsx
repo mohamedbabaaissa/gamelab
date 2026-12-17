@@ -7,10 +7,10 @@ import { ADMIN_ROUTES, canOpenRoute } from '../auth/permissions';
 import { useAuth } from '../auth/AuthContext';
 
 const ICONS = {
-  '/admin': IconDashboard, '/admin/products': IconBox, '/admin/orders': IconOrders,
-  '/admin/customers': IconUsers, '/admin/categories': IconTag, '/admin/packs': IconLayers, '/admin/inventory': IconLayers,
-  '/admin/reviews': IconStar, '/admin/employees': IconUserCog, '/admin/roles': IconBadge,
-  '/admin/permissions': IconKey, '/admin/logs': IconActivity, '/admin/settings': IconSettings,
+  '/scott': IconDashboard, '/scott/products': IconBox, '/scott/orders': IconOrders,
+  '/scott/customers': IconUsers, '/scott/categories': IconTag, '/scott/packs': IconLayers, '/scott/inventory': IconLayers,
+  '/scott/reviews': IconStar, '/scott/employees': IconUserCog, '/scott/roles': IconBadge,
+  '/scott/permissions': IconKey, '/scott/logs': IconActivity, '/scott/settings': IconSettings,
 };
 
 const initials = (name = '') => name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase() || '?';

@@ -180,7 +180,7 @@ function Account() {
             <p className="account__muted">{user.email}</p>
           </div>
           <div className="account__actions">
-            {isStaff && <Link to="/admin"><Button variant="primary">{t('account.dashboard')}</Button></Link>}
+            {isStaff && <Link to="/scott"><Button variant="primary">{t('account.dashboard')}</Button></Link>}
             <Button variant="outline" onClick={signOut}>{t('account.signOut')}</Button>
           </div>
         </header>

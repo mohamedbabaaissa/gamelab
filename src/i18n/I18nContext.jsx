@@ -29,7 +29,7 @@ const fill = (text, vars) => (vars ? text.replace(/\{(\w+)\}/g, (m, k) => (vars[
 export function I18nProvider({ children }) {
   const [lang, setLangState] = useState(initialLang);
   // The admin panel stays English / left-to-right whatever the visitor chose.
-  const inAdmin = useLocation().pathname.startsWith('/admin');
+  const inAdmin = useLocation().pathname.startsWith('/scott');
   const active = inAdmin ? 'en' : lang;
   const dir = LANGUAGES.find((l) => l.code === active).dir;
   setCurrencyLang(active); // synchronous on purpose: children format prices while rendering

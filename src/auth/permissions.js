@@ -92,19 +92,19 @@ export function normalizePermissions(list = []) {
  * `admin: true` = admin only. Used by the sidebar AND by the route guards.
  */
 export const ADMIN_ROUTES = [
-  { to: '/admin',               label: 'Dashboard',   permission: 'dashboard.view', end: true },
-  { to: '/admin/products',      label: 'Products',    permission: 'products.view' },
-  { to: '/admin/orders',        label: 'Orders',      permission: 'orders.view' },
-  { to: '/admin/customers',     label: 'Customers',   permission: 'customers.view' },
-  { to: '/admin/categories',    label: 'Categories',  permission: 'categories.view' },
-  { to: '/admin/packs',         label: 'Packs',       permission: 'packs.view' },
-  { to: '/admin/inventory',     label: 'Inventory',   permission: 'inventory.view' },
-  { to: '/admin/reviews',       label: 'Reviews',     permission: 'reviews.view' },
-  { to: '/admin/employees',     label: 'Employees',   admin: true },
-  { to: '/admin/roles',         label: 'Roles',       admin: true },
-  { to: '/admin/permissions',   label: 'Permissions', admin: true },
-  { to: '/admin/logs',          label: 'Activity Logs', permission: 'logs.view' },
-  { to: '/admin/settings',      label: 'Settings',    permission: 'settings.view' },
+  { to: '/scott',               label: 'Dashboard',   permission: 'dashboard.view', end: true },
+  { to: '/scott/products',      label: 'Products',    permission: 'products.view' },
+  { to: '/scott/orders',        label: 'Orders',      permission: 'orders.view' },
+  { to: '/scott/customers',     label: 'Customers',   permission: 'customers.view' },
+  { to: '/scott/categories',    label: 'Categories',  permission: 'categories.view' },
+  { to: '/scott/packs',         label: 'Packs',       permission: 'packs.view' },
+  { to: '/scott/inventory',     label: 'Inventory',   permission: 'inventory.view' },
+  { to: '/scott/reviews',       label: 'Reviews',     permission: 'reviews.view' },
+  { to: '/scott/employees',     label: 'Employees',   admin: true },
+  { to: '/scott/roles',         label: 'Roles',       admin: true },
+  { to: '/scott/permissions',   label: 'Permissions', admin: true },
+  { to: '/scott/logs',          label: 'Activity Logs', permission: 'logs.view' },
+  { to: '/scott/settings',      label: 'Settings',    permission: 'settings.view' },
 ];
 
 export const canOpenRoute = (user, route) =>

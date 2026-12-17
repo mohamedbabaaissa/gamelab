@@ -3,7 +3,7 @@ import Button from '../../components/Button';
 import { useI18n } from '../../i18n/I18nContext';
 import '../notfound/NotFound.css';
 
-/** Shown when a signed-in account opens an area its role cannot use (e.g. a customer visiting /admin). */
+/** Shown when a signed-in account opens an area its role cannot use (e.g. a customer visiting /scott). */
 function Forbidden() {
   const { t } = useI18n();
   return (

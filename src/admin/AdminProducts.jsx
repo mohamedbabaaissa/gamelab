@@ -57,7 +57,7 @@ function ProductsBody({ data, setData }) {
       <PageHeader
         title="Products"
         subtitle={`${products.length} products in the catalogue`}
-        actions={can('products.create') && <Link to="/admin/products/add" className="adm-btn adm-btn--primary"><IconPlus /> Add Product</Link>}
+        actions={can('products.create') && <Link to="/scott/products/add" className="adm-btn adm-btn--primary"><IconPlus /> Add Product</Link>}
       />
       <ActionError message={actionError} onClose={() => setActionError('')} />
 
@@ -108,7 +108,7 @@ function ProductsBody({ data, setData }) {
                         <button type="button" className="adm-iconbtn" aria-label={`View ${p.name}`} onClick={() => setViewing(p)}><IconEye /></button>
                         {can('products.edit') && (
                           <button type="button" className="adm-iconbtn" aria-label={`Edit ${p.name}`}
-                            onClick={() => navigate('/admin/products/add', { state: { product: p } })}><IconEdit /></button>
+                            onClick={() => navigate('/scott/products/add', { state: { product: p } })}><IconEdit /></button>
                         )}
                         {can('products.delete') && (
                           <button type="button" className="adm-iconbtn adm-iconbtn--danger" aria-label={`Delete ${p.name}`} onClick={() => setDeleting(p)}><IconTrash /></button>

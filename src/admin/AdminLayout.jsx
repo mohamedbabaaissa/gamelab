@@ -8,7 +8,7 @@ import './admin.css';
 
 const TITLES = {
   ...Object.fromEntries(ADMIN_ROUTES.map((r) => [r.to, r.label])),
-  '/admin/products/add': 'Product',
+  '/scott/products/add': 'Product',
 };
 
 /**
