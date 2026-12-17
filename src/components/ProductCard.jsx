@@ -7,7 +7,7 @@ import ProductImage from './ProductImage';
 import { DealTimer, useDealCountdown } from './DealTimer';
 import { useI18n } from '../i18n/I18nContext';
 
-function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = false }) {
+function ProductCard({ product, onAddToCart }) {
   const [added, setAdded] = useState(false);
   const cart = useCart();
   const { t, tCat } = useI18n();
@@ -35,12 +35,6 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
     setTimeout(() => setAdded(false), 1800);
   };
 
-  const handleWishlist = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    onToggleWishlist?.(id);
-  };
-
   return (
     <article className="pc">
       <div className="pc__image-wrap">
@@ -53,21 +47,6 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
           <div className="pc__oos-overlay"><span>{t('pc.outOfStock')}</span></div>
         )}
         </Link>
-        {onToggleWishlist && (
-        <button
-          className={`pc__wishlist${isWishlisted ? ' pc__wishlist--active' : ''}`}
-          onClick={handleWishlist}
-          aria-label={isWishlisted ? t('pc.removeWish', { name }) : t('pc.addWish', { name })}
-          type="button"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24"
-            fill={isWishlisted ? 'currentColor' : 'none'}
-            stroke="currentColor" strokeWidth="2"
-            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-        </button>
-        )}
       </div>
 
       <div className="pc__body">

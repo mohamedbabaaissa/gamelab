@@ -36,7 +36,9 @@ function OrdersBody({ orders, setOrders }) {
   const setStatus = async (id, status) => {
     try {
       await orderService.updateStatus(id, status);
-      setOrders((list) => list.map((o) => (o.id === id ? { ...o, status } : o)));
+      setOrders((list) => status === 'Cancelled'
+        ? list.filter((o) => o.id !== id)
+        : list.map((o) => (o.id === id ? { ...o, status } : o)));
       setActionError('');
     } catch (err) {
       setActionError(err.message);

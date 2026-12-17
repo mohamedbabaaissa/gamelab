@@ -73,8 +73,8 @@ export function I18nProvider({ children }) {
     return text ?? message;
   }, [active]);
 
-  /** Category name: translated for the seeded categories, the stored name for any the admin adds. */
-  const tCat = useCallback((slug, fallback) => dictionaries[active]?.[`cat.${slug}`] ?? fallback ?? slug, [active]);
+  /** Use the current category name from the API so admin renames show everywhere. */
+  const tCat = useCallback((slug, fallback) => fallback ?? slug, []);
 
   const value = useMemo(() => {
     const locale = LOCALES[active];

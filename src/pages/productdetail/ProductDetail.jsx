@@ -11,22 +11,6 @@ import { formatPrice } from "../../utils/currency";
 import ProductImage from "../../components/ProductImage";
 import { useI18n } from "../../i18n/I18nContext";
 
-const SHIELD = (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" />
-  </svg>
-);
-
 /* ── Accordion ──────────────────────────────── */
 function Accordion({ title, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -182,7 +166,6 @@ function ProductView({ product, related }) {
 
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
-  const [wishlisted, setWishlisted] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
 
   const images = product.images?.length ? product.images : [product.image];
@@ -350,26 +333,6 @@ function ProductView({ product, related }) {
                 </Button>
               </div>
 
-              <button
-                type="button"
-                className={`pd__wishlist-btn${wishlisted ? " pd__wishlist-btn--active" : ""}`}
-                onClick={() => setWishlisted((w) => !w)}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill={wishlisted ? "currentColor" : "none"}
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-                {wishlisted ? t('pd.wishlist_saved') : t('pd.wishlist_add')}
-              </button>
             </div>
           )}
 
@@ -379,7 +342,6 @@ function ProductView({ product, related }) {
             </div>
           )}
 
-          <div className="pd__trust"><span className="pd__trust-badge">{SHIELD} {t('pd.trust_warranty')}</span></div>
         </div>
       </div>
 
@@ -416,10 +378,6 @@ function ProductView({ product, related }) {
             <div className="pd__shipping-item">
               <strong>{t('pd.ship_standard_title')}</strong>
               <p>{t('pd.ship_wilaya')}</p>
-            </div>
-            <div className="pd__shipping-item">
-              <strong>{t('pd.ship_warranty_title')}</strong>
-              <p>{t('pd.ship_warranty')}</p>
             </div>
           </div>
         </Accordion>

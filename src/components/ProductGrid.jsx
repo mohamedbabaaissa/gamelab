@@ -10,8 +10,6 @@ import './ProductGrid.css';
  *   columns       — 2 | 3 | 4  (default: 4; auto-wraps at breakpoints)
  *   emptyMessage  — string shown when products array is empty
  *   onAddToCart(product)   — bubbled up from ProductCard
- *   onToggleWishlist(id)   — bubbled up from ProductCard
- *   wishlist      — Set or array of wishlisted product IDs
  *   loading       — show skeleton placeholders
  *   skeletonCount — how many skeletons to show (default: 8)
  */
@@ -20,13 +18,10 @@ function ProductGrid({
   columns = 4,
   emptyMessage,
   onAddToCart,
-  onToggleWishlist,
-  wishlist = [],
   loading = false,
   skeletonCount = 8,
 }) {
   const { t } = useI18n();
-  const wishSet = new Set(Array.isArray(wishlist) ? wishlist : [...wishlist]);
 
   if (loading) {
     return (
@@ -65,8 +60,6 @@ function ProductGrid({
           <ProductCard
             product={product}
             onAddToCart={onAddToCart}
-            onToggleWishlist={onToggleWishlist}
-            isWishlisted={wishSet.has(product.id)}
           />
         </div>
       ))}
