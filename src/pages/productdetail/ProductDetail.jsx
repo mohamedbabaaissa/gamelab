@@ -10,6 +10,7 @@ import "./ProductDetail.css";
 import { formatPrice } from "../../utils/currency";
 import ProductImage from "../../components/ProductImage";
 import { useI18n } from "../../i18n/I18nContext";
+import { parseOptionList, colorValue, colorLabel } from "../../utils/productOptions";
 
 /* ── Accordion ──────────────────────────────── */
 function Accordion({ title, children, defaultOpen = false }) {
@@ -187,7 +188,9 @@ function ProductView({ product, related }) {
   };
 
   const specs = buildSpecs(product, t, categoryLabel);
-  const validOptions = (!product.colors?.length || selectedColor) && (!product.lengths?.length || selectedLength);
+  const colorChoices = parseOptionList(product.colors || []);
+  const lengthChoices = parseOptionList(product.lengths || []);
+  const validOptions = (!colorChoices.length || selectedColor) && (!lengthChoices.length || selectedLength);
 
   return (
     <main className="pd">
@@ -308,8 +311,8 @@ function ProductView({ product, related }) {
           {/* Quantity + actions */}
           {!outOfStock && (
             <div className="pd__actions">
-              {!!product.colors?.length && <label className="pd__option">Color<select value={selectedColor} onChange={(e) => setSelectedColor(e.target.value)}><option value="">Choose a color</option>{product.colors.map((color) => <option key={color}>{color}</option>)}</select></label>}
-              {!!product.lengths?.length && <label className="pd__option">Length / size<select value={selectedLength} onChange={(e) => setSelectedLength(e.target.value)}><option value="">Choose a length / size</option>{product.lengths.map((length) => <option key={length}>{length}</option>)}</select></label>}
+              {!!colorChoices.length && <fieldset className="pd__option pd__color-options"><legend>Choose a color</legend><div className="pd__swatches" role="radiogroup" aria-label="Choose a color">{colorChoices.map((color) => <button key={color} type="button" role="radio" aria-checked={selectedColor === color} aria-label={colorLabel(color)} title={colorLabel(color)} className={`pd__swatch${selectedColor === color ? ' pd__swatch--selected' : ''}`} style={{ '--swatch-color': colorValue(color) }} onClick={() => setSelectedColor(color)}><span /></button>)}</div>{selectedColor && <span className="pd__selected-color">{colorLabel(selectedColor)}</span>}</fieldset>}
+              {!!lengthChoices.length && <label className="pd__option">Length / size<select value={selectedLength} onChange={(e) => setSelectedLength(e.target.value)}><option value="">Choose a length / size</option>{lengthChoices.map((length) => <option key={length} value={length}>{length}</option>)}</select></label>}
               <div className="pd__qty-row">
                 <span className="pd__qty-label">{t('pd.quantity')}</span>
                 <QtySelector

@@ -7,6 +7,7 @@ import * as categoryService from '../services/categoryService';
 import useAsync from '../hooks/useAsync';
 import { useAuth } from '../auth/AuthContext';
 import AdminForbidden from './AdminForbidden';
+import { parseOptionList, colorValue } from '../utils/productOptions';
 
 const blank = {
   name: '', brand: '', category: '', description: '', colors: '', lengths: '',
@@ -44,6 +45,7 @@ function ProductForm({ categories, editing }) {
   } : blank);
   const [images, setImages] = useState(() => editing?.images?.length ? editing.images : editing?.image ? [editing.image] : []);
   const [errors, setErrors] = useState({});
+  const [pickedColor, setPickedColor] = useState('#111111');
   const [saved, setSaved] = useState(false);
   const fileRef = useRef(null);
   const timer = useRef(null);
@@ -92,8 +94,8 @@ function ProductForm({ categories, editing }) {
       ...(editing || {}),
       name: form.name.trim(),
       brand: form.brand.trim(),
-      colors: [...new Set(form.colors.split(/[\n,]/).map((v) => v.trim()).filter(Boolean))],
-      lengths: [...new Set(form.lengths.split(/[\n,]/).map((v) => v.trim()).filter(Boolean))],
+      colors: parseOptionList(form.colors),
+      lengths: parseOptionList(form.lengths),
       category: form.category,
       categoryLabel: cat?.name || form.category,
       description: form.description.trim(),
@@ -179,11 +181,17 @@ function ProductForm({ categories, editing }) {
           <h2 className="adm-card__title adm-card__title--spaced">Pricing &amp; stock</h2>
           <h2 className="adm-card__title adm-card__title--spaced">Customer options</h2>
           <div className="adm-form">
-            <p className="adm-muted">Add choices only when this product comes in multiple colors or lengths. Separate choices with commas.</p>
+            <p className="adm-muted">Add each available choice separated by a comma or on its own line. Spaces also work for simple one-word colors like “black pink red”.</p>
             <label htmlFor="p-colors">Colors (optional)</label>
-            <input id="p-colors" type="text" value={form.colors} onChange={set('colors')} placeholder="Black, White, Pink" />
+            <textarea id="p-colors" rows={2} value={form.colors} onChange={set('colors')} placeholder={'Black, White, Pink\nBlue'} />
+            <div className="adm-color-pick">
+              <label htmlFor="p-color-picker">Add a color</label>
+              <input id="p-color-picker" type="color" value={pickedColor} onChange={(e) => setPickedColor(e.target.value)} />
+              <button type="button" className="adm-btn" onClick={() => setForm((current) => ({ ...current, colors: [...new Set([...parseOptionList(current.colors), pickedColor])].join(', ') }))}>Add this color</button>
+            </div>
+            <div className="adm-color-preview" aria-label="Added colors">{parseOptionList(form.colors).map((color) => <span key={color} title={color} style={{ backgroundColor: colorValue(color) }} />)}</div>
             <label htmlFor="p-lengths">Lengths / sizes (optional)</label>
-            <input id="p-lengths" type="text" value={form.lengths} onChange={set('lengths')} placeholder="1 m, 2 m, 3 m" />
+            <textarea id="p-lengths" rows={2} value={form.lengths} onChange={set('lengths')} placeholder={'1m, 2m, 3m\n5m'} />
           </div>
           <div className="adm-form">
             <div className="adm-form__two">

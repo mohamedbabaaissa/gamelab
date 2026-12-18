@@ -224,6 +224,14 @@
 .pd__actions { display: flex; flex-direction: column; gap: var(--space-4); }
 .pd__option { display: grid; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .pd__option select { width: 100%; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); }
+.pd__color-options { border: 0; padding: 0; margin: 0; }
+.pd__color-options legend { padding: 0; margin-bottom: var(--space-2); }
+.pd__swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pd__swatch { width: 38px; height: 38px; display: grid; place-items: center; border: 2px solid var(--color-border); border-radius: 50%; background: var(--color-bg); cursor: pointer; transition: transform 140ms ease, border-color 140ms ease; }
+.pd__swatch span { width: 26px; height: 26px; display: block; border-radius: 50%; background: var(--swatch-color, #aaa); border: 1px solid rgb(127 127 127 / 35%); }
+.pd__swatch:hover { transform: scale(1.08); }
+.pd__swatch--selected { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent); }
+.pd__selected-color { font-size: var(--text-sm); color: var(--color-text-muted); }
 
 .pd__qty-row {
   display: flex;

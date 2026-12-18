@@ -203,6 +203,10 @@
 .adm-search:focus-within { border-color: var(--color-green-primary); box-shadow: 0 0 0 3px var(--color-green-glow); }
 .adm-search input { flex: 1; min-width: 0; padding: 0.55rem 0; border: 0; outline: 0; background: transparent; color: var(--color-text); }
 .adm-select, .adm-form select, .adm-statusselect { padding: 0.55rem 0.75rem; background: var(--color-bg); color: var(--color-text); border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-md); max-width: 100%; }
+.adm-color-pick { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.adm-color-pick input[type="color"] { width: 48px; height: 42px; padding: 3px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--color-bg); cursor: pointer; }
+.adm-color-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 18px; }
+.adm-color-preview span { width: 24px; height: 24px; border: 1px solid rgb(127 127 127 / 45%); border-radius: 50%; }
 .adm-tabs { display: flex; gap: var(--space-1); padding: var(--space-3) var(--space-4) 0; border-bottom: 1px solid var(--color-border); overflow-x: auto; }
 .adm-tabs__btn { padding: 0.6rem 0.9rem; font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .adm-tabs__btn:hover { color: var(--color-text); }

@@ -7,6 +7,7 @@ import {
 import * as orderService from '../services/orderService';
 import useAsync from '../hooks/useAsync';
 import { useAuth } from '../auth/AuthContext';
+import { colorLabel } from '../utils/productOptions';
 
 function AdminOrders() {
   const query = useAsync(() => orderService.listAll(), []);
@@ -46,8 +47,10 @@ function OrdersBody({ orders, setOrders }) {
   };
 
   const summary = (o) => {
-    const first = o.items[0].name;
-    return o.items.length > 1 ? `${first} +${o.items.length - 1} more` : first;
+    const first = o.items[0];
+    const options = [first.options?.color ? colorLabel(first.options.color) : '', first.options?.length].filter(Boolean).join(' · ');
+    const label = `${first.name}${options ? ` (${options})` : ''}`;
+    return o.items.length > 1 ? `${label} +${o.items.length - 1} more` : label;
   };
 
   return (
@@ -119,7 +122,7 @@ function OrdersBody({ orders, setOrders }) {
               <li key={`${i.productId}-${i.options?.color || ''}-${i.options?.length || ''}`}>
                 <img src={i.image} alt="" className="adm-thumb adm-thumb--sm" />
                 <span className="adm-lines__name">{i.name}</span>
-                {(i.options?.color || i.options?.length) && <span className="adm-muted">{[i.options.color, i.options.length].filter(Boolean).join(' · ')}</span>}
+                {(i.options?.color || i.options?.length) && <span className="adm-muted">{[i.options.color ? colorLabel(i.options.color) : '', i.options.length].filter(Boolean).join(' · ')}</span>}
                 <span className="adm-muted">×{i.qty}</span>
                 <span className="adm-strong">{formatMoney(i.price * i.qty)}</span>
               </li>
