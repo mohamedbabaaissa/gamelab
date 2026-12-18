@@ -95,7 +95,7 @@ function Checkout() {
   const validate = () => {
     const e = {};
     if (!form.fullName.trim()) e.fullName = t('checkout.err.fullName');
-    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = t('checkout.err.email');
+    if (form.email.trim() && !/\S+@\S+\.\S+/.test(form.email)) e.email = t('checkout.err.email');
     if (!form.phone.trim()) e.phone = t('checkout.err.phone');
     if (!form.wilaya) e.wilaya = t('checkout.err.wilaya');
     if (form.wilaya && deliveryPrice(form.wilaya, form.deliverTo) === null) e.delivery = t('checkout.delivery.unavailable');
