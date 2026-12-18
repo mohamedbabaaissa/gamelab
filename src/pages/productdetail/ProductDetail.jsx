@@ -312,7 +312,7 @@ function ProductView({ product, related }) {
           {!outOfStock && (
             <div className="pd__actions">
               {!!colorChoices.length && <fieldset className="pd__option pd__color-options"><legend>Choose a color</legend><div className="pd__swatches" role="radiogroup" aria-label="Choose a color">{colorChoices.map((color) => <button key={color} type="button" role="radio" aria-checked={selectedColor === color} aria-label={colorLabel(color)} title={colorLabel(color)} className={`pd__swatch${selectedColor === color ? ' pd__swatch--selected' : ''}`} style={{ '--swatch-color': colorValue(color) }} onClick={() => setSelectedColor(color)}><span /></button>)}</div>{selectedColor && <span className="pd__selected-color">{colorLabel(selectedColor)}</span>}</fieldset>}
-              {!!lengthChoices.length && <label className="pd__option">Length / size<select value={selectedLength} onChange={(e) => setSelectedLength(e.target.value)}><option value="">Choose a length / size</option>{lengthChoices.map((length) => <option key={length} value={length}>{length}</option>)}</select></label>}
+              {!!lengthChoices.length && <fieldset className="pd__option pd__length-options"><legend>Choose a length / size</legend><div className="pd__length-choices" role="group" aria-label="Choose a length or size">{lengthChoices.map((length) => <button key={length} type="button" aria-pressed={selectedLength === length} className={`pd__length-choice${selectedLength === length ? ' pd__length-choice--selected' : ''}`} onClick={() => setSelectedLength(length)}>{length}</button>)}</div></fieldset>}
               <div className="pd__qty-row">
                 <span className="pd__qty-label">{t('pd.quantity')}</span>
                 <QtySelector

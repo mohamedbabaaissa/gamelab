@@ -232,6 +232,12 @@
 .pd__swatch:hover { transform: scale(1.08); }
 .pd__swatch--selected { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent); }
 .pd__selected-color { font-size: var(--text-sm); color: var(--color-text-muted); }
+.pd__length-options { border: 0; padding: 0; margin: 0; }
+.pd__length-options legend { padding: 0; margin-bottom: var(--space-2); }
+.pd__length-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.pd__length-choice { min-width: 58px; min-height: 42px; padding: 0 14px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-bg); color: var(--color-text); font: inherit; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease; }
+.pd__length-choice:hover { border-color: var(--color-accent); }
+.pd__length-choice--selected { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent); }
 
 .pd__qty-row {
   display: flex;
