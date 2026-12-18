@@ -51,8 +51,7 @@ function ProductCard({ product, onAddToCart }) {
 
       <div className="pc__body">
         <div className="pc__meta">
-          <span className="pc__brand">{brand}</span>
-          <span className="pc__dot" aria-hidden="true">·</span>
+          {brand && <><span className="pc__brand">{brand}</span><span className="pc__dot" aria-hidden="true">·</span></>}
           <Link to={`/category/${category}`} className="pc__category">{tCat(category, categoryLabel)}</Link>
         </div>
         <Link to={`/product/${id}`} className="pc__name">{name}</Link>
@@ -63,15 +62,17 @@ function ProductCard({ product, onAddToCart }) {
       </div>
 
       <div className="pc__footer">
-        <button
-          className={`pc__add-btn${added ? ' pc__add-btn--added' : ''}${outOfStock ? ' pc__add-btn--oos' : ''}`}
-          onClick={handleAddToCart}
-          disabled={outOfStock}
-          type="button"
-          aria-label={outOfStock ? t('pc.outOfStockBtn') : t('pc.addToCartAria', { name })}
-        >
-          {outOfStock ? t('pc.outOfStockBtn') : added ? <><CheckIcon /> {t('pc.added')}</> : <><CartIcon /> {t('pc.addToCart')}</>}
-        </button>
+        {(product.colors?.length || product.lengths?.length) && !outOfStock
+          ? <Link className="pc__add-btn" to={`/product/${id}`}>Choose options</Link>
+          : <button
+            className={`pc__add-btn${added ? ' pc__add-btn--added' : ''}${outOfStock ? ' pc__add-btn--oos' : ''}`}
+            onClick={handleAddToCart}
+            disabled={outOfStock}
+            type="button"
+            aria-label={outOfStock ? t('pc.outOfStockBtn') : t('pc.addToCartAria', { name })}
+          >
+            {outOfStock ? t('pc.outOfStockBtn') : added ? <><CheckIcon /> {t('pc.added')}</> : <><CartIcon /> {t('pc.addToCart')}</>}
+          </button>}
       </div>
     </article>
   );

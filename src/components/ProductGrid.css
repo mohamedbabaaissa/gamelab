@@ -9,6 +9,8 @@
   gap: var(--space-5);
 }
 
+.pgrid > [role="listitem"] { display: flex; min-width: 0; }
+
 .pgrid--cols-2 { grid-template-columns: repeat(2, 1fr); }
 .pgrid--cols-3 { grid-template-columns: repeat(3, 1fr); }
 .pgrid--cols-4 { grid-template-columns: repeat(4, 1fr); }

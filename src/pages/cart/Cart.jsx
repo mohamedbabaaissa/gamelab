@@ -66,7 +66,7 @@ function Cart() {
             </div>
 
             {items.map(item => (
-              <article key={item.id} className="cart-item">
+              <article key={JSON.stringify([item.id, item.selectedOptions])} className="cart-item">
                 {/* Image */}
                 <Link to={item.href || `/product/${item.id}`} className="cart-item__img-wrap">
                   <ProductImage src={item.image} alt={item.name} category={item.category} className="cart-item__img" />
@@ -76,6 +76,7 @@ function Cart() {
                 <div className="cart-item__info">
                   <span className="cart-item__brand">{item.brand}</span>
                   <Link to={item.href || `/product/${item.id}`} className="cart-item__name">{item.name}</Link>
+                  {(item.selectedOptions?.color || item.selectedOptions?.length) && <span className="cart-item__brand">{[item.selectedOptions.color, item.selectedOptions.length].filter(Boolean).join(' · ')}</span>}
                   {item.discount && (
                     <span className="cart-item__badge">{t('cart.discountOff', { discount: item.discount })}</span>
                   )}
@@ -89,14 +90,14 @@ function Cart() {
                   <button
                     type="button"
                     className="cart-item__qty-btn"
-                    onClick={() => setQty(item.id, item.qty - 1)}
+                    onClick={() => setQty(item, item.qty - 1)}
                     aria-label={t('cart.decrease')}
                   >−</button>
                   <span className="cart-item__qty-val" aria-live="polite">{item.qty}</span>
                   <button
                     type="button"
                     className="cart-item__qty-btn"
-                    onClick={() => setQty(item.id, item.qty + 1)}
+                    onClick={() => setQty(item, item.qty + 1)}
                     disabled={item.qty >= 10}
                     aria-label={t('cart.increase')}
                   >+</button>
@@ -111,7 +112,7 @@ function Cart() {
                 <button
                   type="button"
                   className="cart-item__remove"
-                  onClick={() => removeItem(item.id)}
+                  onClick={() => removeItem(item)}
                   aria-label={t('cart.remove', { name: item.name })}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"

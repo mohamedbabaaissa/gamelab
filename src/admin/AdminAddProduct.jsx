@@ -9,7 +9,7 @@ import { useAuth } from '../auth/AuthContext';
 import AdminForbidden from './AdminForbidden';
 
 const blank = {
-  name: '', brand: '', category: '', description: '',
+  name: '', brand: '', category: '', description: '', colors: '', lengths: '',
   price: '', oldPrice: '', stock: '', discount: '', featured: false,
 };
 
@@ -35,7 +35,8 @@ function ProductForm({ categories, editing }) {
   const [actionError, setActionError] = useState('');
 
   const [form, setForm] = useState(() => editing ? {
-    name: editing.name, brand: editing.brand, category: editing.category,
+    name: editing.name, brand: editing.brand || '', category: editing.category,
+    colors: (editing.colors || []).join(', '), lengths: (editing.lengths || []).join(', '),
     description: editing.description || '', price: String(editing.price),
     oldPrice: editing.oldPrice ? String(editing.oldPrice) : '',
     stock: String(editing.stock), discount: editing.discount ? String(editing.discount) : '',
@@ -71,7 +72,6 @@ function ProductForm({ categories, editing }) {
   const validate = () => {
     const er = {};
     if (!form.name.trim()) er.name = 'Product name is required.';
-    if (!form.brand.trim()) er.brand = 'Brand is required.';
     if (!form.category) er.category = 'Choose a category.';
     if (!form.description.trim()) er.description = 'Add a short description.';
     if (form.price === '' || Number(form.price) <= 0) er.price = 'Enter a price above 0.';
@@ -92,6 +92,8 @@ function ProductForm({ categories, editing }) {
       ...(editing || {}),
       name: form.name.trim(),
       brand: form.brand.trim(),
+      colors: [...new Set(form.colors.split(/[\n,]/).map((v) => v.trim()).filter(Boolean))],
+      lengths: [...new Set(form.lengths.split(/[\n,]/).map((v) => v.trim()).filter(Boolean))],
       category: form.category,
       categoryLabel: cat?.name || form.category,
       description: form.description.trim(),
@@ -154,7 +156,7 @@ function ProductForm({ categories, editing }) {
             </div>
             <div className="adm-form__two">
               <div className={cls('brand')}>
-                <label htmlFor="p-brand">Brand</label>
+                <label htmlFor="p-brand">Brand (optional)</label>
                 <input id="p-brand" type="text" value={form.brand} onChange={set('brand')} placeholder="e.g. Logitech" />
                 {errors.brand && <p className="adm-field__err">{errors.brand}</p>}
               </div>
@@ -175,6 +177,14 @@ function ProductForm({ categories, editing }) {
           </div>
 
           <h2 className="adm-card__title adm-card__title--spaced">Pricing &amp; stock</h2>
+          <h2 className="adm-card__title adm-card__title--spaced">Customer options</h2>
+          <div className="adm-form">
+            <p className="adm-muted">Add choices only when this product comes in multiple colors or lengths. Separate choices with commas.</p>
+            <label htmlFor="p-colors">Colors (optional)</label>
+            <input id="p-colors" type="text" value={form.colors} onChange={set('colors')} placeholder="Black, White, Pink" />
+            <label htmlFor="p-lengths">Lengths / sizes (optional)</label>
+            <input id="p-lengths" type="text" value={form.lengths} onChange={set('lengths')} placeholder="1 m, 2 m, 3 m" />
+          </div>
           <div className="adm-form">
             <div className="adm-form__two">
               <div className={cls('price')}>

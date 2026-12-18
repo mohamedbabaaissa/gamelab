@@ -166,25 +166,28 @@ function ProductView({ product, related }) {
 
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
+  const [selectedColor, setSelectedColor] = useState('');
+  const [selectedLength, setSelectedLength] = useState('');
   const [addedToCart, setAddedToCart] = useState(false);
 
   const images = product.images?.length ? product.images : [product.image];
   const outOfStock = product.stock === 0;
 
   const handleAddToCart = () => {
-    if (outOfStock) return;
-    addToCart(product, qty);
+    if (outOfStock || ((product.colors?.length || product.lengths?.length) && !validOptions)) return;
+    addToCart({ ...product, selectedOptions: { color: selectedColor, length: selectedLength } }, qty);
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 2000);
   };
 
   const handleBuyNow = () => {
-    if (outOfStock) return;
-    addToCart(product, qty);
+    if (outOfStock || ((product.colors?.length || product.lengths?.length) && !validOptions)) return;
+    addToCart({ ...product, selectedOptions: { color: selectedColor, length: selectedLength } }, qty);
     navigate("/checkout");
   };
 
   const specs = buildSpecs(product, t, categoryLabel);
+  const validOptions = (!product.colors?.length || selectedColor) && (!product.lengths?.length || selectedLength);
 
   return (
     <main className="pd">
@@ -268,7 +271,7 @@ function ProductView({ product, related }) {
             >
               {categoryLabel}
             </Link>
-            <span className="pd__brand">{product.brand}</span>
+            {product.brand && <span className="pd__brand">{product.brand}</span>}
           </div>
 
           <h1 className="pd__name">{product.name}</h1>
@@ -305,6 +308,8 @@ function ProductView({ product, related }) {
           {/* Quantity + actions */}
           {!outOfStock && (
             <div className="pd__actions">
+              {!!product.colors?.length && <label className="pd__option">Color<select value={selectedColor} onChange={(e) => setSelectedColor(e.target.value)}><option value="">Choose a color</option>{product.colors.map((color) => <option key={color}>{color}</option>)}</select></label>}
+              {!!product.lengths?.length && <label className="pd__option">Length / size<select value={selectedLength} onChange={(e) => setSelectedLength(e.target.value)}><option value="">Choose a length / size</option>{product.lengths.map((length) => <option key={length}>{length}</option>)}</select></label>}
               <div className="pd__qty-row">
                 <span className="pd__qty-label">{t('pd.quantity')}</span>
                 <QtySelector
@@ -319,6 +324,7 @@ function ProductView({ product, related }) {
                   size="lg"
                   fullWidth
                   onClick={handleAddToCart}
+                  disabled={!validOptions}
                   className={addedToCart ? "pd__add-btn--added" : ""}
                 >
                   {addedToCart ? t('pd.added') : t('pd.add_to_cart')}
@@ -328,6 +334,7 @@ function ProductView({ product, related }) {
                   variant="secondary"
                   fullWidth
                   onClick={handleBuyNow}
+                  disabled={!validOptions}
                 >
                   {t('pd.buy_now')}
                 </Button>

@@ -26,15 +26,18 @@ function saveCart(items) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch {}
 }
 
+const variantKey = (item) => JSON.stringify([item.id, item.selectedOptions?.color || '', item.selectedOptions?.length || '']);
+
 /* ── Reducer ────────────────────────────────── */
 function cartReducer(state, action) {
   switch (action.type) {
 
     case 'ADD': {
-      const exists = state.find(i => i.id === action.product.id);
+      const key = variantKey(action.product);
+      const exists = state.find(i => variantKey(i) === key);
       if (exists) {
         return state.map(i =>
-          i.id === action.product.id
+          variantKey(i) === key
             ? { ...i, qty: Math.min(i.qty + (action.qty ?? 1), 10) }
             : i
         );
@@ -43,12 +46,12 @@ function cartReducer(state, action) {
     }
 
     case 'REMOVE':
-      return state.filter(i => i.id !== action.id);
+      return state.filter(i => variantKey(i) !== action.id);
 
     case 'SET_QTY':
-      if (action.qty < 1) return state.filter(i => i.id !== action.id);
+      if (action.qty < 1) return state.filter(i => variantKey(i) !== action.id);
       return state.map(i =>
-        i.id === action.id ? { ...i, qty: Math.min(action.qty, 10) } : i
+        variantKey(i) === action.id ? { ...i, qty: Math.min(action.qty, 10) } : i
       );
 
     case 'CLEAR':
@@ -67,8 +70,8 @@ export function CartProvider({ children }) {
   useEffect(() => { saveCart(items); }, [items]);
 
   const addToCart    = (product, qty = 1) => dispatch({ type: 'ADD', product, qty });
-  const removeItem   = (id)              => dispatch({ type: 'REMOVE', id });
-  const setQty       = (id, qty)         => dispatch({ type: 'SET_QTY', id, qty });
+  const removeItem   = (item)              => dispatch({ type: 'REMOVE', id: typeof item === 'string' ? item : variantKey(item) });
+  const setQty       = (item, qty)         => dispatch({ type: 'SET_QTY', id: typeof item === 'string' ? item : variantKey(item), qty });
   const clearCart    = ()                => dispatch({ type: 'CLEAR' });
 
   const totalItems   = items.reduce((s, i) => s + i.qty, 0);

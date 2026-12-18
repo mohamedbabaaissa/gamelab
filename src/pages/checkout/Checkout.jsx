@@ -117,7 +117,7 @@ function Checkout() {
         idempotencyKey: idempotencyKey.current,
         hp: form.company,
         turnstileToken: captcha || undefined,
-        items: items.map(({ id, qty }) => ({ productId: id, qty })),
+        items: items.map(({ id, qty, selectedOptions }) => ({ productId: id, qty, options: selectedOptions })),
         customer: { name: form.fullName, email: form.email, phone: form.phone },
         address: { deliverTo: form.deliverTo, delivery: form.delivery, wilaya: form.wilaya, commune: form.commune, line1: form.address, notes: form.notes },
       });
@@ -138,7 +138,7 @@ function Checkout() {
       <h2 className="co-summary__title">{t('checkout.summary')}</h2>
       <div className="co-summary__items">
         {items.map(item => (
-          <div key={item.id} className="co-summary__item">
+          <div key={JSON.stringify([item.id, item.selectedOptions])} className="co-summary__item">
             <div className="co-summary__item-img-wrap">
               <ProductImage src={item.image} alt={item.name} category={item.category} className="co-summary__item-img" />
               <span className="co-summary__item-qty">{item.qty}</span>
@@ -146,6 +146,7 @@ function Checkout() {
             <div className="co-summary__item-info">
               <span className="co-summary__item-name">{item.name}</span>
               <span className="co-summary__item-brand">{item.brand}</span>
+              {(item.selectedOptions?.color || item.selectedOptions?.length) && <span className="co-summary__item-brand">{[item.selectedOptions.color, item.selectedOptions.length].filter(Boolean).join(' · ')}</span>}
             </div>
             <span className="co-summary__item-price">{formatPrice((item.price * item.qty))}</span>
           </div>

@@ -116,9 +116,10 @@ function OrdersBody({ orders, setOrders }) {
           <p className="adm-muted">{viewing.customer} · {formatDate(viewing.date)}</p>
           <ul className="adm-lines">
             {viewing.items.map((i) => (
-              <li key={i.productId}>
+              <li key={`${i.productId}-${i.options?.color || ''}-${i.options?.length || ''}`}>
                 <img src={i.image} alt="" className="adm-thumb adm-thumb--sm" />
                 <span className="adm-lines__name">{i.name}</span>
+                {(i.options?.color || i.options?.length) && <span className="adm-muted">{[i.options.color, i.options.length].filter(Boolean).join(' · ')}</span>}
                 <span className="adm-muted">×{i.qty}</span>
                 <span className="adm-strong">{formatMoney(i.price * i.qty)}</span>
               </li>
