@@ -269,3 +269,10 @@
     font-size: 0.9rem;
   }
 }
+
+
+/* The hero is the initial LCP image: reserve its space and load it eagerly. */
+.home-hero { position: relative; isolation: isolate; }
+.home-hero__image { position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.home-hero--with-image::after { content:''; position:absolute; inset:0; z-index:0; background:var(--color-hero-wash); pointer-events:none; }
+.home-hero--with-image .home-hero__copy { z-index:1; }
