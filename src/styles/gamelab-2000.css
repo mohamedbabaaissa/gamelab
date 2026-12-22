@@ -1,0 +1,162 @@
+/* GameLab 2000: warm retro gaming palette and bold outlined surfaces. */
+:root {
+  --color-ink: #261532;
+  --accent-base: #ffdc35;
+  --color-accent: #ef3987;
+  --color-accent-dark: #ca216b;
+  --color-accent-soft: #ffe4f0;
+  --color-on-accent: #261532;
+  --color-on-ink: #fff7dc;
+  --color-surface: #fffaf0;
+  --color-overlay: rgba(255, 250, 240, .96);
+  --color-hero-bg: #ffdc35;
+  --color-hero-wash: rgba(255, 220, 53, .2);
+  --color-hover-wash: #fff0c0;
+  --color-deals-bg: #ffebf3;
+  --color-green-primary: #281735;
+  --color-green-dark: #44244f;
+  --color-green-light: #d9f7f5;
+  --color-green-xlight: #fff0bd;
+  --color-green-glow: rgba(40, 23, 53, .16);
+  --color-bg: #fff8e8;
+  --color-bg-subtle: #fff0c9;
+  --color-bg-muted: #f8e5b2;
+  --color-text: #261532;
+  --color-text-muted: #67556b;
+  --color-text-faint: #8a7890;
+  --color-border: #34223d;
+  --color-border-strong: #261532;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --shadow-xs: 2px 2px 0 #261532;
+  --shadow-sm: 3px 3px 0 #261532;
+  --shadow-md: 5px 5px 0 #261532;
+  --shadow-lg: 7px 7px 0 #261532;
+  --shadow-green: 4px 4px 0 #261532;
+}
+
+:root[data-theme='dark'] {
+  --color-ink: #fff7dc;
+  --color-on-ink: #261532;
+  --color-green-primary: #ffdc35;
+  --color-green-dark: #ffe985;
+  --color-green-light: #342542;
+  --color-green-xlight: #3b2947;
+  --color-bg: #21152b;
+  --color-bg-subtle: #2b1d36;
+  --color-bg-muted: #382642;
+  --color-surface: #2b1d36;
+  --color-text: #fff7dc;
+  --color-text-muted: #d5c4d3;
+  --color-text-faint: #a895aa;
+  --color-border: #60496a;
+  --color-border-strong: #8c7095;
+  --color-overlay: rgba(43, 29, 54, .96);
+  --color-hero-bg: #4b2852;
+  --color-hero-wash: rgba(33, 21, 43, .48);
+  --color-hover-wash: #382642;
+  --color-deals-bg: #2b1d36;
+  --color-accent-soft: #522843;
+}
+
+body { background: var(--color-bg); color: var(--color-text); }
+::selection { color: #261532; background: #ffdc35; }
+
+.header { border-bottom: 2px solid var(--color-border); }
+.header::before { background: var(--color-overlay); backdrop-filter: none; }
+.header__logo-mark, .footer__logo-mark, .adm-brand__mark {
+  background: #ffdc35; color: #261532; border: 2px solid #261532; border-radius: 9px;
+  box-shadow: 2px 2px 0 #261532;
+}
+.header__logo-dot, .footer__logo-dot { background: #ef3987; }
+.header__nav-link--active { color: #ef3987; }
+.header__icon-btn, .header__hamburger { border: 2px solid var(--color-border); border-radius: 10px; }
+
+.home { background: var(--color-bg); }
+.home-hero {
+  border: 2px solid #261532;
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 #261532;
+  background-color: #ffdc35;
+  background-image: radial-gradient(#26153222 1px, transparent 1px), var(--hero-image, none);
+  background-size: 12px 12px, cover;
+  overflow: visible;
+}
+.home-hero h1 { color: #261532; font-weight: 900; letter-spacing: -.055em; text-wrap: balance; }
+.home-eyebrow { color: #ef3987; font-weight: 800; }
+.home-button, .btn, .button, .pc__add-btn, .adm-btn {
+  border: 2px solid #261532;
+  border-radius: 9px;
+  box-shadow: 3px 3px 0 #261532;
+  font-weight: 800;
+}
+.home-button, .pc__add-btn, .adm-btn--primary { background: #261532; color: #fff8e8; }
+.home-button:hover, .pc__add-btn:hover:not(:disabled), .adm-btn--primary:hover { background: #ef3987; color: white; }
+.home-category, .home-deal, .pc__image-wrap {
+  border: 2px solid #261532;
+  box-shadow: 4px 4px 0 #261532;
+  border-radius: 14px;
+}
+.home-category { background: #a8f0e7; font-weight: 800; }
+.home-category:nth-child(4n + 2) { background: #ffb7d4; }
+.home-category:nth-child(4n + 3) { background: #b8a8ff; }
+.home-category:nth-child(4n) { background: #ffdc35; }
+.home-category__arrow { color: #261532; }
+.home-title h2, .home-section h2 { font-weight: 900; letter-spacing: -.04em; }
+.home-title { border-bottom: 2px solid #261532; }
+.home-deal-grid .home-deal { background: #fffaf0; overflow: hidden; }
+.pc { gap: 12px; }
+.pc__image-wrap { background: #f3e7ff; overflow: hidden; }
+.pc__badge { border: 2px solid #261532; border-radius: 6px; font-weight: 900; }
+.pc__badge--new { background: #a8f0e7; color: #261532; }
+.pc__badge--discount { background: #ef3987; color: #fff; }
+.pc__wishlist { border: 2px solid #261532; border-radius: 9px; }
+.pc__wishlist--active { color: #ef3987 !important; }
+.pc__name { font-weight: 800; }
+.pc__add-btn { min-height: 44px; }
+
+input:not([type='checkbox']):not([type='radio']), select, textarea {
+  border: 2px solid var(--color-border) !important;
+  border-radius: 8px !important;
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline-color: #ef3987;
+}
+
+.footer { background: #261532; color: #fff8e8; border-top: 3px solid #ffdc35; }
+.footer a, .footer p, .footer h3, .footer__logo-text { color: #fff8e8; }
+.footer__logo-mark { background: #ffdc35; }
+.footer__bottom { border-color: #67556b; }
+
+/* Admin keeps its dense workflow, with the kit's plum navigation and cream canvas. */
+.adm { background: #fff8e8; color: #261532; }
+.adm-sidebar { background: #261532; color: #fff8e8; border: 0; }
+.adm-brand__text, .adm-profile__text strong { color: #fff8e8; }
+.adm-nav__link { color: #e6d9e8; border-radius: 8px; }
+.adm-nav__link:hover { color: #261532; background: #a8f0e7; }
+.adm-nav__link--active, .adm-nav__link--active:hover { color: #261532; background: #ffdc35; box-shadow: inset 4px 0 0 #ef3987; }
+.adm-sidebar__bottom { border-color: #67556b; }
+.adm-profile__text span { color: #d5c4d3; }
+.adm-main { background: #fff8e8; }
+.adm-topbar { background: #fffaf0; border-bottom: 2px solid #261532; }
+.adm-card, .adm-panel, .adm-table-wrap, .adm-stat, .adm-stat-card {
+  border: 2px solid #261532 !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0 #261532;
+}
+.adm table th { background: #ffdc35; color: #261532; }
+.adm table td, .adm table th { border-color: #d9cba8; }
+.adm table tbody tr:nth-child(even) { background: #fff0c9; }
+
+@media (max-width: 700px) {
+  .home-hero { border-radius: 16px; box-shadow: 4px 4px 0 #261532; }
+  .home-title { gap: 12px; }
+  .pc__image-wrap { box-shadow: 3px 3px 0 #261532; }
+  .adm { --adm-pad: 16px; }
+}
+
