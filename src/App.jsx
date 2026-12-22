@@ -36,7 +36,6 @@ import AdminActivityLogs  from './admin/AdminActivityLogs';
 import { I18nProvider } from './i18n/I18nContext';
 import { ThemeProvider } from './theme/ThemeContext';
 import './App.css';
-import './styles/gamelab-2000.css';
 
 /* Scroll to the top whenever the page changes */
 function ScrollToTop() {
