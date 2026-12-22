@@ -40,9 +40,9 @@ function ProductCard({ product, onAddToCart }) {
       <div className="pc__image-wrap">
         <Link to={`/product/${id}`} className="pc__image-link" tabIndex={-1} aria-hidden="true">
         <ProductImage src={image} alt={name} category={category} className="pc__image" />
-        {activeDiscount > 0 && <span className="pc__badge pc__badge--discount">−{activeDiscount}%</span>}
-        {activeDiscount > 0 && <DealTimer countdown={countdown} className="pc__badge pc__badge--timer" />}
-        {isNew && !activeDiscount && <span className="pc__badge pc__badge--new">{t('pc.new')}</span>}
+        {!outOfStock && activeDiscount > 0 && <span className="pc__badge pc__badge--discount">−{activeDiscount}%</span>}
+        {!outOfStock && activeDiscount > 0 && <DealTimer countdown={countdown} className="pc__badge pc__badge--timer" />}
+        {!outOfStock && isNew && !activeDiscount && <span className="pc__badge pc__badge--new">{t('pc.new')}</span>}
         {outOfStock && (
           <div className="pc__oos-overlay"><span>{t('pc.outOfStock')}</span></div>
         )}
