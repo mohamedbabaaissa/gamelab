@@ -11,6 +11,11 @@ import { DealTimer, useDealCountdown } from '../../components/DealTimer';
 import { useI18n } from '../../i18n/I18nContext';
 import './Home.css';
 
+function optimizedHeroUrl(url) {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
+  return url.replace('/upload/', '/upload/f_auto,q_auto,w_1440,c_limit/');
+}
+
 function SectionTitle({ eyebrow, title, to = '/shop', link }) {
   const { t } = useI18n();
   return <div className="home-title">
@@ -53,7 +58,8 @@ function Home() {
   const deals = selectedDeals.filter((product) => product.discount > 0).slice(0, 3);
 
   return <main className="home">
-    <section className="home-hero" style={{ backgroundImage: storefront.heroImage ? `linear-gradient(var(--color-hero-wash), var(--color-hero-wash)), url("${storefront.heroImage}")` : undefined }}>
+    <section className={`home-hero${storefront.heroImage ? ' home-hero--with-image' : ''}`}>
+      {storefront.heroImage && <img className="home-hero__image" src={optimizedHeroUrl(storefront.heroImage)} alt="" width="1440" height="600" loading="eager" fetchPriority="high" decoding="async" />}
       <div className="home-hero__copy">
         <p className="home-eyebrow">{t('home.heroEyebrow', { name: storefront.name || 'GameLab' })}</p>
         <h1>{t('home.heroTitle1')}<br /><span>{t('home.heroTitle2')}</span></h1>
